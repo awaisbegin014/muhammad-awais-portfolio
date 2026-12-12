@@ -1,27 +1,42 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 
 import { layers, type Layer, type Trace } from "@/data/traces";
+import { prefersReducedMotion, useScrollFrame } from "@/hooks/useScrollFrame";
 
-const STEP_DURATION = 1700;
-
-const textColor: Record<Layer, string> = {
-  interface: "text-interface",
-  server: "text-server",
-  data: "text-data",
+const brightText: Record<Layer, string> = {
+  interface: "text-interface-bright",
+  server: "text-server-bright",
+  data: "text-data-bright",
 };
 
-const laneTint: Record<Layer, string> = {
-  interface: "bg-interface-tint",
-  server: "bg-server-tint",
-  data: "bg-data-tint",
+const brightBorder: Record<Layer, string> = {
+  interface: "border-interface-bright",
+  server: "border-server-bright",
+  data: "border-data-bright",
 };
 
 const laneStart = ["lg:col-start-1", "lg:col-start-2", "lg:col-start-3"];
+const CORNER = 14;
+
+type Box = { left: number; right: number; top: number; bottom: number; x: number; y: number };
+type Line = { path: string; from: number; to: number };
 
 function laneIndex(layer: Layer) {
   return layers.findIndex((item) => item.id === layer);
+}
+
+/** Runs from the middle of one card, which hides the start, to the top of the next. */
+function connect(a: Box, b: Box): Line {
+  const line = { from: a.y, to: b.top };
+  if (Math.abs(a.x - b.x) < 1) return { ...line, path: `M ${a.x} ${a.y} V ${b.top}` };
+  const turn = b.top - 36;
+  const side = b.x > a.x ? 1 : -1;
+  return {
+    ...line,
+    path: `M ${a.x} ${a.y} V ${turn} H ${b.x - side * CORNER} Q ${b.x} ${turn} ${b.x} ${turn + CORNER} V ${b.top}`,
+  };
 }
 
 /** A file name and line number that can wrap after an underscore instead of mid-word. */
@@ -34,79 +49,88 @@ function CodeReference({ label }: { label: string }) {
   ));
 }
 
-/**
- * The line that carries the request into the next step. When the lane changes,
- * the line leaves from the side of the previous card, which sits above it.
- */
-function Connector({ from, to, active }: { from: Layer; to: Layer; active: boolean }) {
-  const start = laneIndex(from);
-  const end = laneIndex(to);
-  const first = Math.min(start, end);
-  const span = Math.abs(end - start) + 1;
-  const center = (lane: number) => ((lane - first + 0.5) / span) * 100;
+export function RequestTrace({ trace }: { trace: Trace }) {
+  const board = useRef<HTMLDivElement>(null);
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const paths = useRef<(SVGPathElement | null)[]>([]);
+  const light = useRef<HTMLSpanElement>(null);
+  const [lines, setLines] = useState<Line[]>([]);
+  // Everything counts as reached until the page has been measured.
+  const [reached, setReached] = useState(trace.steps.length - 1);
+
+  useScrollFrame(() => {
+    if (!board.current) return;
+    const origin = board.current.getBoundingClientRect();
+    const boxes = cards.current.map((card) => {
+      const box = card!.getBoundingClientRect();
+      const left = Math.round(box.left - origin.left);
+      const right = Math.round(box.right - origin.left);
+      const top = Math.round(box.top - origin.top);
+      const bottom = Math.round(box.bottom - origin.top);
+      return { left, right, top, bottom, x: (left + right) / 2, y: (top + bottom) / 2 };
+    });
+    const next = boxes.slice(1).map((box, index) => connect(boxes[index], box));
+    if (next.some((line, index) => line.path !== lines[index]?.path)) setLines(next);
+
+    // The request keeps pace with a line two thirds of the way down the screen.
+    const still = prefersReducedMotion();
+    const position = still ? Infinity : window.innerHeight * 0.66 - origin.top;
+    let last = position >= boxes[0].top ? 0 : -1;
+    let spot: DOMPoint | null = null;
+    next.forEach((line, index) => {
+      const path = paths.current[index];
+      const progress = Math.min(Math.max((position - line.from) / (line.to - line.from), 0), 1);
+      if (path) {
+        path.style.strokeDasharray = "1";
+        path.style.strokeDashoffset = String(1 - progress);
+        if (progress > 0 && progress < 1) spot = path.getPointAtLength(path.getTotalLength() * progress);
+      }
+      if (progress === 1) last = index + 1;
+    });
+    setReached(last);
+
+    if (light.current) {
+      light.current.style.opacity = spot ? "1" : "0";
+      if (spot) light.current.style.transform = `translate(${(spot as DOMPoint).x}px, ${(spot as DOMPoint).y}px)`;
+    }
+  });
 
   return (
-    <div aria-hidden="true" className="col-span-full lg:grid lg:grid-cols-3">
-      <span className="ml-8 block h-7 w-0.5 bg-line-strong lg:hidden" />
-      <div
-        className={`relative hidden lg:block ${start === end ? "h-7" : "h-14"}`}
-        style={{ gridColumn: `${first + 1} / span ${span}` }}
-      >
-        <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path
-            d={`M ${center(start)} 0 H ${center(end)} V 100`}
-            fill="none"
-            vectorEffect="non-scaling-stroke"
-            className={`stroke-2 transition-colors duration-300 ${active ? "stroke-ink" : "stroke-line-strong"}`}
-          />
-        </svg>
-        {active && (
-          <span
-            className="request-dot"
-            style={{ "--from": `${center(start)}%`, "--to": `${center(end)}%` } as React.CSSProperties}
-          />
-        )}
-      </div>
-    </div>
-  );
-}
-
-export function RequestTrace({ trace, projectName }: { trace: Trace; projectName: string }) {
-  const [current, setCurrent] = useState<number | null>(null);
-  const playing = current !== null;
-
-  useEffect(() => {
-    if (current === null) return;
-    const timer = setTimeout(
-      () => setCurrent(current + 1 < trace.steps.length ? current + 1 : null),
-      STEP_DURATION,
-    );
-    return () => clearTimeout(timer);
-  }, [current, trace.steps.length]);
-
-  return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h4 className="text-xl font-semibold">{trace.action}</h4>
-        <button
-          type="button"
-          onClick={() => setCurrent(playing ? null : 0)}
-          className="min-w-24 rounded-md bg-ink px-4 py-2.5 font-medium text-white hover:bg-ink-soft"
-        >
-          {playing ? "Stop" : "Play"}
-          <span className="sr-only"> the {projectName} walkthrough</span>
-        </button>
-      </div>
-
-      <div className="relative mt-5 lg:pb-4">
-        <div aria-hidden="true" className="absolute inset-0 hidden grid-cols-3 lg:grid">
+    <div className="rounded-2xl bg-navy-950 p-4 text-white sm:p-8">
+      <h4 className="px-1 text-2xl font-semibold lg:px-3">{trace.action}</h4>
+      <div ref={board} className="relative mt-5 lg:pb-5">
+        <div aria-hidden="true" className="absolute inset-0 hidden grid-cols-3 gap-3 lg:grid">
           {layers.map((layer) => (
-            <div key={layer.id} className={`mx-1 rounded-lg ${laneTint[layer.id]}`} />
+            <div key={layer.id} className="rounded-xl bg-navy-900" />
           ))}
         </div>
-        <div aria-hidden="true" className="relative hidden grid-cols-3 lg:grid">
+        <svg aria-hidden="true" className="absolute inset-0 size-full overflow-visible" fill="none" strokeWidth="3">
+          {lines.map((line, index) => (
+            <Fragment key={index}>
+              <path d={line.path} className="stroke-navy-700" />
+              <path
+                ref={(element) => {
+                  paths.current[index] = element;
+                }}
+                d={line.path}
+                pathLength={1}
+                strokeDasharray="1"
+                strokeDashoffset="1"
+                stroke="currentColor"
+                className={brightText[trace.steps[index + 1].layer]}
+              />
+            </Fragment>
+          ))}
+        </svg>
+        <span
+          ref={light}
+          aria-hidden="true"
+          className="absolute left-0 top-0 -ml-2 -mt-2 size-4 rounded-full bg-white opacity-0 shadow-[0_0_24px_6px_rgb(255_255_255/0.45)]"
+        />
+
+        <div aria-hidden="true" className="relative hidden grid-cols-3 gap-3 lg:grid">
           {layers.map((layer) => (
-            <p key={layer.id} className={`px-5 pb-3 pt-4 font-semibold ${textColor[layer.id]}`}>
+            <p key={layer.id} className={`px-5 pb-3 pt-4 text-lg font-semibold ${brightText[layer.id]}`}>
               {layer.label}
             </p>
           ))}
@@ -114,40 +138,39 @@ export function RequestTrace({ trace, projectName }: { trace: Trace; projectName
 
         <ol className="relative">
           {trace.steps.map((step, index) => {
-            const previous = trace.steps[index - 1];
             const lane = laneIndex(step.layer);
-            const isCurrent = current === index;
-            const isWaiting = current !== null && index > current;
+            const previous = trace.steps[index - 1];
+            const changesLane = previous && previous.layer !== step.layer;
+            const isReached = index <= reached;
             return (
               <li
                 key={step.title}
-                // Earlier steps sit on top so each line starts behind the card it leaves.
-                style={{ zIndex: trace.steps.length - index }}
-                className={`pointer-events-none relative grid lg:grid-cols-3 ${
-                  previous && previous.layer !== step.layer ? "lg:-mt-24" : ""
+                className={`pointer-events-none grid lg:grid-cols-3 lg:gap-3 ${
+                  previous ? (changesLane ? "mt-8 lg:-mt-12" : "mt-8") : ""
                 }`}
               >
-                {previous && <Connector from={previous.layer} to={step.layer} active={isCurrent} />}
-                <div className={`pointer-events-auto lg:px-5 ${laneStart[lane]}`}>
+                <div className={`pointer-events-auto lg:px-4 ${laneStart[lane]}`}>
                   <div
-                    className={`rounded-lg p-4 transition-shadow duration-300 lg:bg-white ${laneTint[step.layer]} ${textColor[step.layer]} ${
-                      isCurrent ? "ring-2 ring-current" : "ring-1 ring-line"
+                    ref={(element) => {
+                      cards.current[index] = element;
+                    }}
+                    data-reached={isReached}
+                    className={`trace-step rounded-lg border p-4 ${
+                      isReached ? `bg-navy-800 ${brightBorder[step.layer]}` : "border-navy-700 bg-navy-900"
                     }`}
                   >
-                    <div className={`transition-opacity duration-300 ${isWaiting ? "opacity-40" : ""}`}>
-                      <p className="font-semibold lg:sr-only">{layers[lane].label}</p>
-                      <h5 className="font-semibold text-ink">{step.title}</h5>
-                      <p className="mt-1 text-ink-muted">{step.detail}</p>
-                      <a
-                        href={step.source.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="link mt-2 inline-block break-words font-mono text-sm"
-                      >
-                        <CodeReference label={step.source.label} />
-                        <span className="sr-only">, view the code on GitHub</span>
-                      </a>
-                    </div>
+                    <p className={`font-semibold lg:sr-only ${brightText[step.layer]}`}>{layers[lane].label}</p>
+                    <h5 className="text-lg font-semibold leading-snug">{step.title}</h5>
+                    <p className="mt-1.5 text-mist">{step.detail}</p>
+                    <a
+                      href={step.source.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="link-light mt-2 inline-block break-words font-mono text-sm"
+                    >
+                      <CodeReference label={step.source.label} />
+                      <span className="sr-only">, view the code on GitHub</span>
+                    </a>
                   </div>
                 </div>
               </li>

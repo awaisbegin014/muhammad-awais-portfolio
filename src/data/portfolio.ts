@@ -10,6 +10,9 @@ export type Experience = {
   organization: string;
   place?: string;
   date: string;
+  /** First and last month, as "2026-07". Leave out `end` for current roles. */
+  start: string;
+  end?: string;
   highlights: string[];
 };
 
@@ -21,6 +24,8 @@ export type Project = {
   tech: string[];
   screenshot: StaticImageData;
   screenshotAlt: string;
+  /** Backdrop for the screenshot, taken from the project itself. */
+  color: string;
   trace: Trace;
   live?: string;
   github: string;
@@ -60,6 +65,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Django REST Framework", "PostgreSQL", "Redis", "Docker"],
     screenshot: forkedScreenshot,
     screenshotAlt: "FORKED NUCES home page with an example project and its open issues",
+    color: "#2a1670",
     trace: forkedTrace,
     live: "https://forked-nuces.vercel.app",
     github: "https://github.com/awaisbegin014/FORKED-NUCES",
@@ -73,6 +79,7 @@ export const projects: Project[] = [
     tech: ["ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server", "Bootstrap"],
     screenshot: applywiseScreenshot,
     screenshotAlt: "ApplyWise job tracker page",
+    color: "#2563eb",
     trace: applywiseTrace,
     live: "https://applywise.runasp.net",
     github: "https://github.com/awaisbegin014/ApplyWise",
@@ -86,6 +93,7 @@ export const projects: Project[] = [
     tech: ["React", "TypeScript", "Supabase", "Vercel Functions"],
     screenshot: guiltyScreenshot,
     screenshotAlt: "Guilty by Data leaderboard showing team scores for three rounds",
+    color: "#4a7c9f",
     trace: guiltyTrace,
     live: "https://guilty-by-data.vercel.app",
     github: "https://github.com/awaisbegin014/Guilty-by-Data",
@@ -104,6 +112,7 @@ export const jobs: Experience[] = [
     role: "Full-stack developer",
     organization: "Yellow Solutions",
     date: "Jul 2026 to present",
+    start: "2026-07",
     highlights: [
       "Built an internal CRM end to end for project management and data tracking.",
       "Delivered five full-stack client websites, with five more client projects in progress.",
@@ -115,6 +124,8 @@ export const jobs: Experience[] = [
     organization: "Auton8",
     place: "Remote",
     date: "Aug to Sep 2026",
+    start: "2026-08",
+    end: "2026-09",
     highlights: [
       "Worked on an internal tool that records a user's steps and saves them for automated testing.",
       "Built reusable Next.js components, and Node.js and Express APIs that store the recordings in MongoDB.",
@@ -125,6 +136,8 @@ export const jobs: Experience[] = [
     organization: "BoxTech",
     place: "Dubai, remote",
     date: "Apr to Jun 2026",
+    start: "2026-04",
+    end: "2026-06",
     highlights: [
       "Developed a truck-tracking system used by several client organizations, with each one's data kept separate.",
       "Designed the PostgreSQL schemas and REST APIs for fleet tracking and reporting.",
@@ -138,18 +151,23 @@ export const universityRoles: Experience[] = [
     role: "Head",
     organization: "Guilty by Data",
     date: "Jan to Jun 2026",
+    start: "2026-01",
+    end: "2026-06",
     highlights: ["Led a data-investigation contest with students from several universities."],
   },
   {
     role: "Co-head",
     organization: "CodeSprint",
     date: "Mar 2025 to Jan 2026",
+    start: "2025-03",
+    end: "2026-01",
     highlights: ["Co-led the platform for a coding competition, covering registration, problems and a live scoreboard."],
   },
   {
     role: "Head of workshops",
     organization: "GitHub Society",
     date: "Aug 2024 to present",
+    start: "2024-08",
     highlights: ["Lead hands-on workshops on Git, GitHub workflows and GitHub Copilot."],
   },
 ];
@@ -160,7 +178,7 @@ export const skillGroups: SkillGroup[] = [
   { title: "Data", layer: "data", skills: ["PostgreSQL", "SQL Server", "MongoDB", "MySQL", "Redis", "Supabase"] },
   {
     title: "Machine learning",
-    skills: ["Pandas", "scikit-learn", "Recommender systems", "Deep learning", "LLM fine-tuning"],
+    skills: ["Pandas", "scikit-learn", "recommender systems", "deep learning", "LLM fine-tuning"],
   },
   { title: "Languages", skills: ["JavaScript", "TypeScript", "Python", "C#", "C", "C++", "SQL"] },
   { title: "Tools", skills: ["Git", "GitHub Actions", "Docker", "Linux", "Vercel", "Render", "WordPress"] },
