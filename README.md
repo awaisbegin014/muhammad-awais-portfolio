@@ -2,7 +2,7 @@
 
 The source for [muhammad-awais-dev.vercel.app](https://muhammad-awais-dev.vercel.app).
 
-Each project on the page follows one real action, such as closing an issue or submitting answers, from the interface through the server to the database. Every step links to the lines of code that do the work.
+Each project page follows one real action from the interface through the server to the data, with links to the lines of code that do the work.
 
 ## Stack
 
@@ -30,23 +30,50 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run test:contact` | Tests the contact API without sending email |
 | `npm run build` | Creates a production build |
 
+## Theme: the build pipeline
+
+The site is built around one idea: code is written, built, tested and shipped. Keep it quiet. The theme shows in small details, not in large illustrations.
+
+Keep to these rules when changing anything:
+
+1. **One color family and one accent.** Use the tokens in `globals.css`. The accent marks links, the current page and whatever is active.
+2. **One box.** Every card and frame uses the `panel` utility: same border, corner and fill.
+3. **One frame.** Every page sits beside the sidebar and opens with `PageHeading`.
+4. **One kind of icon.** Icons are 12 by 12 pixel grids in `PixelIcon.tsx`, in ink and accent.
+5. **One mark.** `Bit.tsx` is the logo. Its eyes may show a result, as in the contact form, but it stays small.
+6. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the small details.
+
+Bricolage Grotesque is for headings, Instrument Sans for text and JetBrains Mono for real code and labels only.
+
+## Pages
+
+| Route | Content |
+| --- | --- |
+| `/` | Introduction, the four stages, projects and work history |
+| `/projects` | Every project |
+| `/projects/[slug]` | The problem, what I built, one decision and a request followed through the code |
+| `/experience` | Jobs drawn as a Git history |
+| `/about` | Background, skills, education, community and awards |
+| `/contact` | Contact form with a live preview of the request it sends |
+
 ## Project structure
 
 ```text
 src/
-  app/
-    api/contact/route.ts   Sends contact form messages
-    globals.css            Design tokens and shared styles
-    opengraph-image.tsx    Image shown when the site is shared
-    page.tsx               Page layout
+  app/                     Routes, metadata and the contact API
+    globals.css            Theme tokens, shared styles and animations
   components/
-    Work.tsx               The project showcase
+    Pipeline.tsx           The four stages on the home page
+    Bit.tsx                The logo
+    PixelIcon.tsx          The icon set
+    Sidebar.tsx            The frame around every page
+    GitGraph.tsx           Experience drawn as a Git history
     RequestTrack.tsx       The steps of one request through a project
-    RoleExplorer.tsx       The interactive experience timeline
-    PageLoad.tsx           Real load time for the current visit
+    RequestPreview.tsx     Live preview of the contact request
   data/
-    portfolio.ts           Projects, experience, skills and education
-    traces.ts              The steps in each walkthrough
+    portfolio.ts           Contact details, jobs, skills, education and community
+    projects.ts            Project pages
+    traces.ts              The steps in each request walkthrough
 public/
   projects/                Project screenshots
   resume.pdf
@@ -54,15 +81,11 @@ public/
 
 ## Editing content
 
-Page content lives in `src/data/portfolio.ts` and the walkthroughs in `src/data/traces.ts`.
+All content lives in `src/data`. Adding an entry to `projects.ts` creates its page.
 
-Code links in `traces.ts` are pinned to a commit in each project's repository, so later changes there don't shift the line numbers. To point at newer code, update the commit hash and check the line ranges.
+Walkthroughs in `traces.ts` should only link to code I wrote. The links are pinned to a commit in each repository, so later changes there don't shift the line numbers. To point at newer code, update the commit hash and check the line ranges.
 
-## Design notes
-
-Blue, green and amber always mean interface, server and data. They are defined once in `globals.css`, and the same meaning carries through the hero, the walkthroughs and the skills list. Labels always accompany the colors.
-
-Animation is CSS plus a small hook, with no animation library, and it respects the reduced-motion setting.
+Page changes use React's `<ViewTransition>`. Other animation is CSS plus one small hook. Everything respects the reduced-motion setting.
 
 ## Email delivery
 

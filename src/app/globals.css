@@ -1,188 +1,232 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+/*
+ * Theme: the build pipeline.
+ *
+ * One color family (paper to ink) and one accent. The accent marks links, the
+ * current page and whatever is active. Nothing else gets a color of its own.
+ * Every box uses the same border, corner and fill: see `panel`.
+ */
+@theme static {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
 
-  --color-ink: #1a2233;
-  --color-ink-muted: #535e75;
-  --color-line: #dbe3f0;
-  --color-sky: #f1f6ff;
-  --color-error: #b3261e;
-
-  /* One color per layer of the stack, with a darker shade for text. */
-  --color-interface: #2b66f6;
-  --color-server: #34d3a2;
-  --color-server-text: #07835e;
-  --color-data: #ffb83d;
-  --color-data-text: #d56c00;
+  --color-paper: #eef4f2;
+  --color-light: #f8fbfa;
+  --color-card: #e2ecea;
+  --color-edge: #c6d8d5;
+  --color-deep: #a5c1be;
+  --color-soft: #4a656c;
+  --color-ink: #1d3a42;
+  --color-accent: #a5493d;
 
   --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 1.5rem;
   }
 
   body {
-    background: white;
+    background: var(--color-paper);
     color: var(--color-ink);
     font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   button:not(:disabled) {
     cursor: pointer;
   }
 
+  ::selection {
+    background: var(--color-deep);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-ink);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-@utility page {
-  width: min(74rem, 100% - 2.5rem);
-  margin-inline: auto;
+@utility page-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
 }
 
-@utility section-heading {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+@utility section-title {
+  font-size: clamp(1.625rem, 3vw, 2rem);
+}
+
+@utility lead {
+  color: var(--color-soft);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+@utility panel {
+  border: 2px solid var(--color-edge);
+  border-radius: 0.5rem;
+  background: var(--color-card);
+}
+
+@utility link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 @utility button {
   display: inline-block;
-  padding: 0.6875rem 1.25rem;
-  border-radius: 0.625rem;
+  padding: 0.5625rem 1.125rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.5rem;
+  background: var(--color-ink);
+  color: var(--color-light);
   font-weight: 600;
   transition:
     background-color 200ms,
-    transform 250ms var(--ease-out-strong);
+    color 200ms;
 
-  &:hover {
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    transform: scale(0.97);
+  &:hover:not(:disabled) {
+    background: transparent;
+    color: var(--color-ink);
   }
 }
 
-@utility link {
+@utility button-quiet {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-edge);
+  border-radius: 0.5rem;
+  background: var(--color-card);
   font-weight: 600;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
-  padding-bottom: 0.125rem;
-  transition: background-size 350ms var(--ease-out-strong);
+  transition: border-color 200ms;
 
   &:hover {
-    background-size: 0 2px;
-    background-position-x: 100%;
+    border-color: var(--color-soft);
   }
 }
 
 @utility field {
   display: block;
   width: 100%;
-  margin-top: 0.25rem;
+  margin-top: 0.375rem;
   padding: 0.625rem 0.875rem;
-  border: 2px solid transparent;
-  border-radius: 0.625rem;
-  background: white;
-  color: var(--color-ink);
+  border: 2px solid #7f9a9b;
+  border-radius: 0.5rem;
+  background: var(--color-light);
   font-weight: 400;
-  transition: border-color 200ms;
 
   &:focus {
-    border-color: var(--color-ink);
+    border-color: var(--color-accent);
     outline: none;
   }
 }
 
-/* Headline: each layer is underlined in turn. */
-
-.layer-word {
-  background: linear-gradient(currentColor, currentColor) 0 96% / 100% 0.07em no-repeat;
-  animation: underline 700ms calc(700ms + var(--order) * 350ms) var(--ease-out-strong) backwards;
+/* Cards lift like a box being picked up from the belt. */
+.lift {
+  transition:
+    transform 300ms var(--ease-out-strong),
+    border-color 200ms;
 }
 
-@keyframes underline {
-  from {
-    background-size: 0 0.07em;
+.lift:has(a:hover),
+.lift:has(a:focus-visible) {
+  border-color: var(--color-deep);
+  transform: translateY(-4px);
+}
+
+/* The stages on the home page appear in order, once. */
+
+.stage {
+  animation: fade 500ms calc(var(--order) * 180ms) backwards;
+}
+
+.stage-line {
+  transform-origin: 0 50%;
+  animation: draw 400ms calc(var(--order) * 180ms + 150ms) var(--ease-out-strong) backwards;
+}
+
+/* Experience drawn as a Git graph, growing from the oldest commit upwards. */
+
+.git-graph {
+  --main: 0.75rem;
+  --first: 2.25rem;
+  --second: 3.75rem;
+  --gutter: 5.5rem;
+}
+
+@media (max-width: 40rem) {
+  .git-graph {
+    --main: 0.5rem;
+    --first: 1.5rem;
+    --second: 2.5rem;
+    --gutter: 3.75rem;
   }
 }
 
-.rise {
-  animation: rise 800ms calc(var(--order, 0) * 80ms) var(--ease-out-strong) both;
+.git-lanes {
+  clip-path: inset(0);
+  transition: clip-path 260ms calc(var(--from-bottom) * 230ms) linear;
 }
 
-@keyframes rise {
+[data-waiting="true"] .git-lanes {
+  clip-path: inset(100% 0 0 0);
+}
+
+.git-entry {
+  transition:
+    opacity 500ms calc(var(--from-bottom) * 230ms),
+    transform 700ms calc(var(--from-bottom) * 230ms) var(--ease-out-strong);
+}
+
+[data-waiting="true"] .git-entry {
+  opacity: 0;
+  transform: translateX(0.75rem);
+}
+
+/* The job I have now. */
+.git-head {
+  animation: ring 2.4s ease-out infinite;
+}
+
+@keyframes ring {
   from {
-    opacity: 0;
-    transform: translateY(1.5rem);
+    box-shadow: 0 0 0 0 var(--color-accent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 0.625rem transparent;
   }
 }
 
-/* Portrait: standing in front of a solid shape, with the head above its edge. */
-
-.portrait {
-  position: relative;
-  width: min(100%, 29rem);
-  margin-inline: auto;
-}
-
-.portrait-backdrop {
-  position: absolute;
-  inset: 16% 0 0;
-  border-radius: 2rem;
-  background: var(--color-interface);
-  transform-origin: 50% 100%;
-  animation: backdrop 900ms 150ms var(--ease-out-strong) backwards;
-}
-
-@keyframes backdrop {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-.portrait-photo {
-  position: relative;
-  width: 100%;
-  height: auto;
-  border-radius: 0 0 2rem 2rem;
-  animation: step-in 1000ms 450ms var(--ease-out-strong) backwards;
-}
-
-@keyframes step-in {
-  from {
-    opacity: 0;
-    transform: translateY(3rem);
-  }
-}
-
-/* Project showcase. Changing project replays these entrances. */
-
-.shot {
-  transform-origin: 50% 100%;
-  animation: stand 900ms var(--ease-out-strong) backwards;
-}
-
-@keyframes stand {
-  from {
-    opacity: 0;
-    transform: rotateX(38deg) translateY(3rem) scale(0.92);
-  }
-}
+/* Project walkthrough: each stage switches on as the request reaches it. */
 
 .track-line {
   transform-origin: 0 50%;
@@ -195,66 +239,77 @@
   }
 }
 
-.track-light {
+.track-box {
   animation: travel calc(var(--steps) * 420ms) linear both;
 }
 
 @keyframes travel {
   from {
     left: 0;
-    opacity: 1;
-  }
-  95% {
-    opacity: 1;
   }
   to {
-    left: 100%;
-    opacity: 0;
+    left: calc(100% - 1.25rem);
   }
 }
 
 .track-step {
-  animation: light-up 600ms calc(var(--order) * 420ms) var(--ease-out-strong) backwards;
+  animation: switch-on 500ms calc(var(--order) * 420ms) var(--ease-out-strong) backwards;
 }
 
-@keyframes light-up {
+@keyframes switch-on {
   from {
-    background: var(--color-sky);
-    color: var(--color-ink-muted);
-    transform: translateY(0.75rem);
-  }
-  40% {
-    transform: translateY(-0.375rem);
+    background: transparent;
+    border-color: var(--color-edge);
+    border-style: dashed;
+    color: var(--color-soft);
   }
 }
 
-[data-waiting="true"] :is(.shot, .track-line, .track-light, .track-step) {
+[data-waiting="true"] :is(.track-line, .track-box, .track-step) {
   animation-play-state: paused;
 }
 
-/* Skills, dealt out from a single stack */
+/* Page changes: content slides, and a project's icon carries over. */
 
-.skill-layer {
-  transition: transform 1000ms calc(var(--order) * 90ms) var(--ease-out-strong);
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+  animation-timing-function: var(--ease-out-strong);
 }
 
-@media (min-width: 64rem) {
-  [data-waiting="true"] .skill-layer {
-    transform: translateX(calc((-100% - 1rem) * var(--order)));
+::view-transition-old(.nav-forward),
+::view-transition-new(.nav-back) {
+  --slide-offset: -2rem;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back) {
+  --slide-offset: 2rem;
+}
+
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation:
+    140ms ease-in both fade reverse,
+    320ms ease-in-out both slide reverse;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation:
+    200ms ease-out 120ms both fade,
+    320ms ease-in-out both slide;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }
 
-/* Experience timeline */
-
-.timeline-bar {
-  transform-origin: 0 50%;
-  transition:
-    transform 1000ms calc(var(--order) * 90ms) var(--ease-out-strong),
-    background-color 250ms;
-}
-
-[data-waiting="true"] .timeline-bar {
-  transform: scaleX(0);
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -267,10 +322,15 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-    animation-play-state: running !important;
+    animation: none !important;
     transition-duration: 0s !important;
     transition-delay: 0s !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

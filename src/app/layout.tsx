@@ -1,29 +1,50 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 
+import { Sidebar } from "@/components/Sidebar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { siteUrl } from "@/data/portfolio";
 
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 const title = "Muhammad Awais, full-stack developer";
 const description =
-  "Full-stack developer in Karachi. Follow real requests through my projects, from the interface to the database, with links to the code.";
+  "Full-stack developer in Karachi. See the products I've built, how they work and the code behind them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: { default: title, template: "%s | Muhammad Awais" },
   description,
-  alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", type: "website", locale: "en_US" },
+  openGraph: { siteName: "Muhammad Awais", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={schibsted.variable}>
-      <body className="font-sans antialiased">{children}</body>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <body className="font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-20 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-light"
+        >
+          Skip to content
+        </a>
+        <div className="lg:flex">
+          <Sidebar />
+          <main id="main-content" className="min-w-0 flex-1">
+            {children}
+          </main>
+        </div>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

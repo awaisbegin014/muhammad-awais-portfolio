@@ -1,10 +1,12 @@
+import type { IconName } from "@/components/PixelIcon";
+
 export type Layer = "interface" | "server" | "data";
 
-export const layers: { id: Layer; label: string }[] = [
-  { id: "interface", label: "Interface" },
-  { id: "server", label: "Server" },
-  { id: "data", label: "Data" },
-];
+export const layers: Record<Layer, { label: string; icon: IconName }> = {
+  interface: { label: "Interface", icon: "window" },
+  server: { label: "Server", icon: "server" },
+  data: { label: "Data", icon: "database" },
+};
 
 export type TraceStep = {
   layer: Layer;
@@ -20,10 +22,10 @@ export type Trace = {
 
 type Repository = { name: string; commit: string };
 
-// Links are pinned to a commit so line numbers stay correct as the repos change.
-const forked: Repository = { name: "FORKED-NUCES", commit: "f2ea56487e36aadc2858052ce5d6ac17f2bd6df6" };
+// Only link to code I wrote. Links are pinned to a commit so line numbers stay correct.
+const forked: Repository = { name: "FORKED-NUCES", commit: "9e083a4abae37134637cfb9ddd4cfb710f552c3f" };
 const applywise: Repository = { name: "ApplyWise", commit: "ab0b07440a9858387c6e391ac52c586cc65a5693" };
-const guilty: Repository = { name: "Guilty-by-Data", commit: "7e78d954f18048f0b4315abee53b407a90a78eb0" };
+const psx: Repository = { name: "psx-portfolio-analyzer", commit: "2d3f71ffb4c37782d404e4d189d93b724099e2b9" };
 
 function source(repository: Repository, path: string, start: number, end: number): TraceStep["source"] {
   // Drop folders and the timestamp that prefixes migration files.
@@ -35,37 +37,37 @@ function source(repository: Repository, path: string, start: number, end: number
 }
 
 export const forkedTrace: Trace = {
-  action: "A project owner closes an issue",
+  action: "A project owner accepts a contributor",
   steps: [
     {
       layer: "interface",
-      title: "The owner picks who helped",
-      detail: "The form sends the issue together with every student who contributed to it.",
-      source: source(forked, "client/src/app/(platform)/components/CloseIssueForm.tsx", 78, 95),
+      title: "The owner presses Accept",
+      detail: "The page sends the decision, then refreshes the request, the project and the notifications.",
+      source: source(forked, "client/src/app/(platform)/collaborations/page.tsx", 109, 146),
     },
     {
       layer: "server",
-      title: "Next.js adds the session",
-      detail: "The access token lives in an HTTP-only cookie, so scripts in the browser can't read it.",
-      source: source(forked, "client/src/app/api/issues/close-with-collaborator/route.ts", 8, 46),
-    },
-    {
-      layer: "server",
-      title: "Django checks ownership",
-      detail: "Only the owner of the project can close its issues. Anyone else gets a 403.",
-      source: source(forked, "server/projects/views.py", 121, 126),
+      title: "Next.js passes it on",
+      detail: "The browser never talks to Django directly. A small route checks the request and forwards it.",
+      source: source(forked, "client/src/app/api/collaboration-requests/[requestId]/route.ts", 9, 19),
     },
     {
       layer: "data",
-      title: "Both changes save together",
-      detail: "One transaction closes the issue and credits the contributors. If either part fails, neither is saved.",
-      source: source(forked, "server/projects/views.py", 143, 151),
+      title: "Both records are locked",
+      detail: "The issue and the request are locked first, so two people can't change them at the same moment.",
+      source: source(forked, "server/projects/views.py", 545, 558),
     },
     {
-      layer: "interface",
-      title: "The project page refreshes",
-      detail: "The cached project and contributor list are refetched, so the new credit appears without a reload.",
-      source: source(forked, "client/src/app/(platform)/components/CloseIssueForm.tsx", 105, 117),
+      layer: "server",
+      title: "Django checks who may decide",
+      detail: "Owners answer applications and students answer invitations. Anyone else gets a 403.",
+      source: source(forked, "server/projects/views.py", 569, 590),
+    },
+    {
+      layer: "data",
+      title: "The answer and the alert save together",
+      detail: "The new status and the notification share one transaction, so nobody misses a decision.",
+      source: source(forked, "server/projects/views.py", 622, 651),
     },
   ],
 };
@@ -106,38 +108,38 @@ export const applywiseTrace: Trace = {
   ],
 };
 
-export const guiltyTrace: Trace = {
-  action: "A team submits its answers",
+export const psxTrace: Trace = {
+  action: "An investor uploads a trade history",
   steps: [
     {
       layer: "interface",
-      title: "The team presses submit",
-      detail: "Drafts are kept in the browser until now, so refreshing mid-round doesn't lose any work.",
-      source: source(guilty, "src/store/useAppStore.ts", 1269, 1273),
+      title: "They drop in a CSV file",
+      detail: "Drag and drop or the file picker both work, and the file stays on the page until it is sent.",
+      source: source(psx, "client/src/components/FileUpload.tsx", 15, 28),
     },
     {
       layer: "server",
-      title: "The API checks who is asking",
-      detail: "It verifies the sign-in, rejects malformed answers and confirms the account is a registered team.",
-      source: source(guilty, "api/submit-round.ts", 117, 154),
+      title: "The file stays in memory",
+      detail: "Express reads one size-limited file and never writes it to disk, so no trades are kept.",
+      source: source(psx, "server/src/routes/portfolio-route.ts", 13, 19),
+    },
+    {
+      layer: "server",
+      title: "Every row is checked",
+      detail: "Problems are collected with their row numbers, so the user can fix them all in one go.",
+      source: source(psx, "server/src/services/csv-parser.ts", 123, 143),
     },
     {
       layer: "data",
-      title: "Each team gets one submission",
-      detail: "A unique rule on team and round means a double click returns the first result, not a second entry.",
-      source: source(guilty, "supabase/migrations/202604170002_submission_timer_rpc_and_bundle.sql", 213, 253),
+      title: "Prices come from the server",
+      detail: "Current prices are read from a file the server owns. An upload can't change them.",
+      source: source(psx, "server/src/services/price-loader.ts", 5, 16),
     },
     {
-      layer: "data",
-      title: "Scores and standings update together",
-      detail: "One database function marks the answers and updates the leaderboard, so the two can't disagree.",
-      source: source(guilty, "supabase/migrations/202604170002_submission_timer_rpc_and_bundle.sql", 346, 410),
-    },
-    {
-      layer: "interface",
-      title: "Every leaderboard changes",
-      detail: "Supabase sends the new row to each connected screen. Nobody has to refresh.",
-      source: source(guilty, "src/App.tsx", 246, 257),
+      layer: "server",
+      title: "Holdings are worked out in order",
+      detail: "Trades run by date with exact decimals, and selling more shares than you hold is refused.",
+      source: source(psx, "server/src/domain/portfolio-calculator.ts", 91, 137),
     },
   ],
 };

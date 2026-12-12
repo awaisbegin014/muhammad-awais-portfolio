@@ -1,27 +1,81 @@
-import { About } from "@/components/About";
-import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
-import { Hero } from "@/components/Hero";
-import { SiteHeader } from "@/components/SiteHeader";
-import { Work } from "@/components/Work";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { PageTransition } from "@/components/PageTransition";
+import { Pipeline } from "@/components/Pipeline";
+import { ProjectCard } from "@/components/ProjectCard";
+import { jobs, owner } from "@/data/portfolio";
+import { projects } from "@/data/projects";
+
+import portrait from "../../public/portrait.webp";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+export default function HomePage() {
   return (
-    <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-20 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
-      >
-        Skip to content
-      </a>
-      <SiteHeader />
-      <main id="main-content">
-        <Hero />
-        <Work />
-        <Experience />
-        <About />
-        <Contact />
-      </main>
-    </>
+    <PageTransition>
+      <div className="grid items-center gap-x-12 gap-y-8 md:grid-cols-[1fr_auto]">
+        <div>
+          <h1 className="page-title">Hey, I&apos;m Awais.</h1>
+          <p className="lead mt-4 max-w-[40ch]">
+            I&apos;m a full-stack developer at Yellow Solutions in Karachi. I take products from the first line of code
+            to something people use.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/projects" className="button">
+              See my projects
+            </Link>
+            <Link href="/contact" className="link">
+              Get in touch
+            </Link>
+          </div>
+        </div>
+        <div className="panel w-60 overflow-hidden pt-5 md:w-72">
+          <Image src={portrait} alt={owner.name} preload quality={90} sizes="288px" className="h-auto w-full" />
+        </div>
+      </div>
+      <div className="mt-10">
+        <Pipeline />
+      </div>
+
+      <section aria-labelledby="projects-heading" className="mt-14">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h2 id="projects-heading" className="section-title">
+            Latest builds
+          </h2>
+          <Link href="/projects" className="button-quiet">
+            All projects
+          </Link>
+        </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} number={index + 1} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="work-heading" className="mt-14">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h2 id="work-heading" className="section-title">
+            Where I&apos;ve worked
+          </h2>
+          <Link href="/experience" className="button-quiet">
+            Full history
+          </Link>
+        </div>
+        <dl className="mt-5 max-w-[46rem] divide-y-2 divide-edge border-y-2 border-edge">
+          {jobs.map((job) => (
+            <div key={job.organization} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-[11rem_1fr]">
+              <dt className="text-soft">{job.date}</dt>
+              <dd>
+                <span className="font-semibold">{job.organization}</span>, {job.role.toLowerCase()}.{" "}
+                {job.highlights[0]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </PageTransition>
   );
 }
