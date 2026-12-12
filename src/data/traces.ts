@@ -1,10 +1,12 @@
+import type { IconName } from "@/components/PixelIcon";
+
 export type Layer = "interface" | "server" | "data";
 
-export const layers: { id: Layer; label: string }[] = [
-  { id: "interface", label: "Interface" },
-  { id: "server", label: "Server" },
-  { id: "data", label: "Data" },
-];
+export const layers: Record<Layer, { label: string; icon: IconName }> = {
+  interface: { label: "Interface", icon: "window" },
+  server: { label: "Server", icon: "server" },
+  data: { label: "Data", icon: "database" },
+};
 
 export type TraceStep = {
   layer: Layer;

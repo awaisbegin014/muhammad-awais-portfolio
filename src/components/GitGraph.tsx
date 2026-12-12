@@ -63,9 +63,9 @@ function Row({ lanes, children, order }: { lanes: ReactNode; children?: ReactNod
 type Branch = { lane: Lane; line: string; text: string; dot: string };
 
 const branches: Branch[] = [
-  { lane: "first", line: "bg-sky-line", text: "text-sky-line", dot: "border-sky-line" },
-  { lane: "second", line: "bg-sage-line", text: "text-sage-line", dot: "border-sage-line" },
-  { lane: "first", line: "bg-butter-line", text: "text-butter-line", dot: "border-butter-line" },
+  { lane: "first", line: "bg-accent", text: "text-accent", dot: "border-accent" },
+  { lane: "second", line: "bg-soft", text: "text-soft", dot: "border-soft" },
+  { lane: "first", line: "bg-ink", text: "text-ink", dot: "border-ink" },
 ];
 
 function Job({ job, branch }: { job: Experience; branch: Branch }) {
@@ -76,8 +76,8 @@ function Job({ job, branch }: { job: Experience; branch: Branch }) {
         className={`size-4 ${branch.line} ${job.current ? "git-head" : ""}`}
       />
       <div className="pl-[var(--gutter)]">
-        <h3 className="text-xl font-bold leading-[1.9rem]">{job.organization}</h3>
-        <p className="text-ink-muted">
+        <h3 className="text-xl leading-[1.9rem]">{job.organization}</h3>
+        <p className="text-soft">
           {job.role}, {job.date}
           {job.place && ` (${job.place})`}
         </p>
@@ -87,7 +87,7 @@ function Job({ job, branch }: { job: Experience; branch: Branch }) {
           <li key={highlight} className="relative py-1 pl-[var(--gutter)]">
             <span
               aria-hidden="true"
-              className={`absolute top-[1.1rem] size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] bg-white ${branch.dot}`}
+              className={`absolute top-[1.1rem] size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] bg-paper ${branch.dot}`}
               style={{ left: at(branch.lane) }}
             />
             {highlight}
@@ -107,7 +107,7 @@ export function GitGraph({ jobs, degree }: { jobs: [Experience, Experience, Expe
   const root = useRef<HTMLDivElement>(null);
   const waiting = useWaiting(root, 0.2);
   const [yellow, auton8, boxtech] = branches;
-  const main = <Line lane="main" color="bg-lilac-line" />;
+  const main = <Line lane="main" color="bg-deep" />;
 
   // Entries sit on top of the lanes, so each one cancels the row's own padding.
   const entry = (job: Experience, branch: Branch) => (
@@ -142,9 +142,9 @@ export function GitGraph({ jobs, degree }: { jobs: [Experience, Experience, Expe
       <Row order={1} lanes={<>{main}<Curve lane="first" color={boxtech.text} direction="split" /></>}>
         <div className="h-12" />
       </Row>
-      <Row order={0} lanes={<Line lane="main" color="bg-lilac-line" to="calc(100% - 0.95rem)" />}>
+      <Row order={0} lanes={<Line lane="main" color="bg-deep" to="calc(100% - 0.95rem)" />}>
         <div className="relative -ml-[var(--gutter)] pl-[var(--gutter)]">
-          <Dot lane="main" className="size-4 bg-lilac-line" />
+          <Dot lane="main" className="size-4 bg-deep" />
           {degree}
         </div>
       </Row>
