@@ -4,7 +4,7 @@ import "./globals.css";
 import "./refinements.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://muhammad-awais-portfolio.vercel.app"),
+  metadataBase: new URL("https://muhammad-awais-dev.vercel.app"),
   title: "Muhammad Awais | Full-stack developer",
   icons: { icon: "data:," },
   description:
