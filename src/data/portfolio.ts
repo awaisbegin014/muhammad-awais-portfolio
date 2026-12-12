@@ -62,8 +62,8 @@ export const owner = {
   location: "Karachi, Pakistan",
   email: "awaisshaikhcs786@gmail.com",
   phone: "+92-327-2726270",
-  linkedin: "https://linkedin.com/in/muhammad-awais",
-  github: "https://github.com/codexbegin14",
+  linkedin: "https://www.linkedin.com/in/muhammad-awais14",
+  github: "https://github.com/awaisbegin014",
   headline: "Full-Stack Web Developer",
   summary:
     "Full-stack developer and final-year Computer Science student experienced in client websites, internal business systems, and multi-tenant applications. Delivered five full-stack client websites and built an internal CRM end to end. Combines React and Next.js, Node.js, and Django development with AI/ML skills and recommendation-system experience.",
@@ -95,13 +95,13 @@ export const contactLinks: ContactLink[] = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/muhammad-awais",
+    value: "linkedin.com/in/muhammad-awais14",
     href: owner.linkedin,
     icon: Linkedin,
   },
   {
     label: "GitHub",
-    value: "github.com/codexbegin14",
+    value: "github.com/awaisbegin014",
     href: owner.github,
     icon: Github,
   },
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     tech: [".NET 10", "ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server", "Bootstrap 5"],
     featured: true,
     live: "https://applywise.runasp.net",
-    github: "https://github.com/codexbegin14/ApplyWise",
+    github: "https://github.com/awaisbegin014/ApplyWise",
     description: [
       "Built a private job-search workspace that connects application tracking, resume versions, interviews, reminders, and performance analytics in one per-user dashboard.",
       "Implemented explainable ATS and job-match scoring, best-resume recommendations, an A4 PDF resume builder, and rule-based job-post risk checks with secure identity and private file storage.",
@@ -219,7 +219,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Django REST Framework", "PostgreSQL", "Redis", "Docker"],
     featured: true,
     live: "https://forked-nuces.vercel.app",
-    github: "https://github.com/codexbegin14/FORKED-NUCES",
+    github: "https://github.com/awaisbegin014/FORKED-NUCES",
     description: [
       "Built the platform end to end for FAST-NUCES students to register, publish projects, and raise issues for open-source contributions.",
       "Enabled students to browse project issues, contribute solutions, and collaborate on resolving them.",
@@ -228,7 +228,7 @@ export const projects: Project[] = [
   {
     name: "Investment Recommendation System",
     tech: ["Python", "Pandas", "Scikit-learn", "Streamlit"],
-    github: "https://github.com/codexbegin14/Investment-Recommendation-System",
+    github: "https://github.com/awaisbegin014/Investment-Recommendation-System",
     description: [
       "Combined collaborative SVD, content-based, and demographic and risk filtering to personalize stock and fund recommendations.",
       "Integrated weighted scoring and an interactive Streamlit interface to rank investments based on user profiles and preferences.",
@@ -239,7 +239,7 @@ export const projects: Project[] = [
     tech: ["React.js", "Supabase", "Vercel"],
     featured: true,
     live: "https://guilty-by-data.vercel.app/",
-    github: "https://github.com/codexbegin14/Guilty-by-Data",
+    github: "https://github.com/awaisbegin014/Guilty-by-Data",
     description: [
       "Designed data-analysis questions and built the competition platform for participants to access challenges and submit solutions.",
       "Implemented scoring, participant leaderboards, and an admin dashboard to manage questions and competition content.",

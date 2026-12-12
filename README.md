@@ -152,8 +152,8 @@ Update this file to edit personal details, skills, projects, education, experien
 ## Contact
 
 - Email: [awaisshaikhcs786@gmail.com](mailto:awaisshaikhcs786@gmail.com)
-- LinkedIn: [linkedin.com/in/muhammad-awais](https://linkedin.com/in/muhammad-awais)
-- GitHub: [github.com/codexbegin14](https://github.com/codexbegin14)
+- LinkedIn: [linkedin.com/in/muhammad-awais14](https://linkedin.com/in/muhammad-awais14)
+- GitHub: [github.com/awaisbegin014](https://github.com/awaisbegin014)
 
 ---
 
