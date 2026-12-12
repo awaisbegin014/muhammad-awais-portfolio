@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 
 import { Sidebar } from "@/components/Sidebar";
@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Muhammad Awais", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
+
+// Lets the menu on phones sit clear of the home indicator, and tints the browser bar.
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#eef4f2" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
