@@ -78,7 +78,6 @@ export const projects: Project[] = [
     github: "https://github.com/awaisbegin014/ApplyWise",
   },
   {
-    // Add `live` back once the paused Vercel deployment is running again.
     slug: "guilty",
     name: "Guilty by Data",
     summary:
@@ -88,6 +87,7 @@ export const projects: Project[] = [
     screenshot: guiltyScreenshot,
     screenshotAlt: "Guilty by Data leaderboard showing team scores for three rounds",
     trace: guiltyTrace,
+    live: "https://guilty-by-data.vercel.app",
     github: "https://github.com/awaisbegin014/Guilty-by-Data",
   },
 ];
