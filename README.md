@@ -30,13 +30,30 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run test:contact` | Tests the contact API without sending email |
 | `npm run build` | Creates a production build |
 
+## Theme: the build pipeline
+
+The site is built around one idea: code is written, built, tested and shipped. Bit, a small robot, runs the pipeline.
+
+Keep to these rules when changing anything:
+
+1. **One color family and one accent.** Use the tokens in `globals.css`. The accent marks links, the current page and whatever is active.
+2. **One box.** Every card and frame uses the `panel` utility: same border, corner and fill.
+3. **One frame.** Every page sits beside the sidebar and opens with `PageHeading`.
+4. **One kind of icon.** Icons are 12 by 12 pixel grids in `PixelIcon.tsx`, in ink and accent.
+5. **One character.** Use Bit for moments that need a person, such as the pipeline, the contact form and the not-found page.
+6. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the pictures and the small details.
+
+Bricolage Grotesque is for headings, Instrument Sans for text and JetBrains Mono for real code and labels only.
+
 ## Pages
 
 | Route | Content |
 | --- | --- |
-| `/` | Introduction, selected projects, experience, skills, education, community and awards |
+| `/` | Introduction, the pipeline, projects and work history |
 | `/projects` | Every project |
 | `/projects/[slug]` | The problem, what I built, one decision and a request followed through the code |
+| `/experience` | Jobs drawn as a Git history |
+| `/about` | Background, skills, education, community and awards |
 | `/contact` | Contact form with a live preview of the request it sends |
 
 ## Project structure
@@ -44,12 +61,15 @@ Open [http://localhost:3000](http://localhost:3000).
 ```text
 src/
   app/                     Routes, metadata and the contact API
-    globals.css            Colors, shared styles and animations
+    globals.css            Theme tokens, shared styles and animations
   components/
+    Pipeline.tsx           The animated scene on the home page
+    Bit.tsx                The robot and its moods
+    PixelIcon.tsx          The icon set
+    Sidebar.tsx            The frame around every page
     GitGraph.tsx           Experience drawn as a Git history
     RequestTrack.tsx       The steps of one request through a project
     RequestPreview.tsx     Live preview of the contact request
-    ProjectShot.tsx        Screenshot that moves between the list and a project page
   data/
     portfolio.ts           Contact details, jobs, skills, education and community
     projects.ts            Project pages
@@ -65,11 +85,7 @@ All content lives in `src/data`. Adding an entry to `projects.ts` creates its pa
 
 Walkthroughs in `traces.ts` should only link to code I wrote. The links are pinned to a commit in each repository, so later changes there don't shift the line numbers. To point at newer code, update the commit hash and check the line ranges.
 
-## Design notes
-
-Backgrounds are white, off-white and four pastels. Blue, green and yellow always mean interface, server and data, and a label always goes with the color. Each pastel has a deeper shade for text and lines.
-
-Page changes use React's `<ViewTransition>`. Other animation is CSS plus one small hook. Everything respects the reduced-motion setting, and the content stays readable without JavaScript.
+Page changes use React's `<ViewTransition>`. Other animation is CSS plus one small hook. Everything respects the reduced-motion setting.
 
 ## Email delivery
 
