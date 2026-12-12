@@ -146,32 +146,6 @@ export const jobs: Experience[] = [
   },
 ];
 
-export const universityRoles: Experience[] = [
-  {
-    role: "Head",
-    organization: "Guilty by Data",
-    date: "Jan to Jun 2026",
-    start: "2026-01",
-    end: "2026-06",
-    highlights: ["Led a data-investigation contest with students from several universities."],
-  },
-  {
-    role: "Co-head",
-    organization: "CodeSprint",
-    date: "Mar 2025 to Jan 2026",
-    start: "2025-03",
-    end: "2026-01",
-    highlights: ["Co-led the platform for a coding competition, covering registration, problems and a live scoreboard."],
-  },
-  {
-    role: "Head of workshops",
-    organization: "GitHub Society",
-    date: "Aug 2024 to present",
-    start: "2024-08",
-    highlights: ["Lead hands-on workshops on Git, GitHub workflows and GitHub Copilot."],
-  },
-];
-
 export const skillGroups: SkillGroup[] = [
   { title: "Interface", layer: "interface", skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
   { title: "Server", layer: "server", skills: ["Node.js", "Express", "Django REST Framework", "ASP.NET Core"] },

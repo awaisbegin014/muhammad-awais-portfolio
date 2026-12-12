@@ -1,4 +1,4 @@
-import { jobs, universityRoles } from "@/data/portfolio";
+import { jobs } from "@/data/portfolio";
 
 import { RoleExplorer, type TimelineRole } from "./RoleExplorer";
 
@@ -11,37 +11,37 @@ function toMonths(date: string) {
 function buildTimeline() {
   const now = new Date();
   const end = now.getFullYear() * 12 + now.getMonth() + 1;
-  const all = [
-    ...jobs.map((role) => ({ ...role, kind: "job" as const })),
-    ...universityRoles.map((role) => ({ ...role, kind: "university" as const })),
-  ].sort((a, b) => toMonths(a.start) - toMonths(b.start));
-  const start = toMonths(all[0].start);
+  const start = Math.min(...jobs.map((job) => toMonths(job.start)));
   const total = end - start;
-  const roles: TimelineRole[] = all.map((role) => ({
-    ...role,
-    offset: (toMonths(role.start) - start) / total,
-    length: ((role.end ? toMonths(role.end) + 1 : end) - toMonths(role.start)) / total,
+  const roles: TimelineRole[] = jobs.map((job) => ({
+    ...job,
+    offset: (toMonths(job.start) - start) / total,
+    length: ((job.end ? toMonths(job.end) + 1 : end) - toMonths(job.start)) / total,
   }));
-  const years = [];
-  for (let month = Math.ceil(start / 12) * 12; month < end; month += 12) {
-    years.push({ label: String(month / 12), offset: (month - start) / total });
+
+  // Label every third month, or every sixth once the period passes two years.
+  const step = total > 24 ? 6 : 3;
+  const ticks = [];
+  for (let month = start; month < end; month += step) {
+    const date = new Date(Math.floor(month / 12), month % 12);
+    ticks.push({
+      label: date.toLocaleDateString("en-US", { month: "short", year: "numeric" }),
+      offset: (month - start) / total,
+    });
   }
-  return { roles, years };
+  return { roles, ticks };
 }
 
 export function Experience() {
-  const { roles, years } = buildTimeline();
+  const { roles, ticks } = buildTimeline();
 
   return (
     <section id="experience" aria-labelledby="experience-heading" className="page py-14 md:py-16">
       <h2 id="experience-heading" className="section-heading">
         Experience
       </h2>
-      <p className="mt-3 max-w-[60ch] text-lg text-ink-muted">
-        Select a role to read about it. <span className="font-semibold text-interface">Jobs are blue</span> and
-        university roles are gray.
-      </p>
-      <RoleExplorer roles={roles} years={years} initial={jobs[0].organization} />
+      <p className="mt-3 max-w-[60ch] text-lg text-ink-muted">Select a company to see what I worked on there.</p>
+      <RoleExplorer roles={roles} ticks={ticks} />
     </section>
   );
 }
