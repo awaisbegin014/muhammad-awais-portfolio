@@ -17,9 +17,9 @@ function readTiming(): Timing | null {
 }
 
 const segments = [
-  { key: "connection", label: "Connection", color: "bg-ink-muted" },
-  { key: "server", label: "Server", color: "bg-server" },
-  { key: "browser", label: "Interface", color: "bg-interface" },
+  { key: "connection", label: "Connection", color: "bg-mist" },
+  { key: "server", label: "Server", color: "bg-server-bright" },
+  { key: "browser", label: "Interface", color: "bg-interface-bright" },
 ] as const;
 
 export function PageLoad() {
@@ -42,13 +42,13 @@ export function PageLoad() {
   const total = timing ? timing.connection + timing.server + timing.browser : 0;
 
   return (
-    <div className="min-h-48 rounded-lg bg-surface p-5 sm:min-h-36 sm:p-6">
+    <div className="min-h-44 sm:min-h-28">
       <p className="text-lg font-semibold">
         {timing
           ? `This page took ${Math.round(total)} milliseconds to reach you.`
           : "This page made a request to reach you."}
       </p>
-      <div aria-hidden="true" className="mt-4 flex h-3 gap-0.5 overflow-hidden rounded-sm bg-line">
+      <div aria-hidden="true" className="mt-4 flex h-3 gap-0.5 overflow-hidden rounded-sm bg-navy-800">
         {timing &&
           segments.map((segment) => (
             <span
@@ -66,7 +66,6 @@ export function PageLoad() {
               {segment.label} {Math.round(timing[segment.key])} ms
             </span>
           ))}
-        <span className="text-ink-muted">It didn&apos;t need a database. The projects below do.</span>
       </div>
     </div>
   );

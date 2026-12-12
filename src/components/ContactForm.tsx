@@ -85,7 +85,7 @@ export function ContactForm() {
           <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button type="submit" disabled={sending} className="rounded-md bg-ink px-5 py-3 text-lg font-medium text-white hover:bg-ink-soft disabled:opacity-60">
+      <button type="submit" disabled={sending} className="button bg-white text-lg text-navy-950 hover:bg-interface-bright disabled:opacity-60">
         {sending ? "Sending…" : "Send message"}
       </button>
       {feedback && (
@@ -93,7 +93,7 @@ export function ContactForm() {
           ref={feedbackRef}
           tabIndex={-1}
           role={outcome === "error" ? "alert" : "status"}
-          className={`font-medium ${outcome === "error" ? "text-error" : "text-server"}`}
+          className={`font-medium ${outcome === "error" ? "text-error" : "text-server-bright"}`}
         >
           {feedback}
         </p>
