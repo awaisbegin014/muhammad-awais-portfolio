@@ -8,9 +8,9 @@ export const contentType = "image/png";
 
 // Matches the layer colors in globals.css, which are not available here.
 const layers = [
-  { label: "Interface", color: "#2b66f6" },
-  { label: "Server", color: "#34d3a2" },
-  { label: "Data", color: "#ffb83d" },
+  { label: "Interface", color: "#e3ecf8" },
+  { label: "Server", color: "#e1efe7" },
+  { label: "Data", color: "#f9f0dc" },
 ];
 
 export default function OpenGraphImage() {
@@ -24,13 +24,13 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#f1f6ff",
-          color: "#1a2233",
+          background: "white",
+          color: "#2d3543",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, letterSpacing: -2 }}>{owner.name}</div>
-          <div style={{ fontSize: 44, marginTop: 12, color: "#535e75" }}>Full-stack developer in Karachi</div>
+          <div style={{ fontSize: 44, marginTop: 12, color: "#5d6778" }}>Full-stack developer in Karachi</div>
         </div>
         <div style={{ display: "flex", gap: 16 }}>
           {layers.map((layer) => (
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
                 padding: "28px 32px",
                 borderRadius: 16,
                 fontSize: 40,
-                color: layer.label === "Interface" ? "white" : "#1a2233",
+                color: "#2d3543",
                 background: layer.color,
               }}
             >

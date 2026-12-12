@@ -1,74 +1,47 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { navItems, owner } from "@/data/portfolio";
 
 export function SiteHeader() {
-  const [active, setActive] = useState("");
-  const marker = useRef<HTMLSpanElement>(null);
-  const links = useRef<Record<string, HTMLAnchorElement | null>>({});
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(`#${entry.target.id}`);
-      },
-      { rootMargin: "-35% 0px -60% 0px" },
-    );
-    for (const id of ["#top", ...navItems.map((item) => item.href)]) {
-      const section = document.querySelector(id);
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
-  }, []);
-
-  // Slide the marker under the link for the section being read.
-  useEffect(() => {
-    const place = () => {
-      const link = links.current[active];
-      if (!marker.current) return;
-      marker.current.style.opacity = link ? "1" : "0";
-      if (!link) return;
-      marker.current.style.width = `${link.offsetWidth}px`;
-      marker.current.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop + link.offsetHeight - 4}px)`;
-    };
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [active]);
+  const pathname = usePathname();
 
   return (
-    <header className="bg-sky/90 backdrop-blur-md md:sticky md:top-0 md:z-10">
-      <div className="page flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-2.5">
-        <a href="#top" className="py-1 text-lg font-semibold">
+    <header
+      className="border-b border-line bg-white/90 backdrop-blur-md md:sticky md:top-0 md:z-10"
+      style={{ viewTransitionName: "site-header" }}
+    >
+      <div className="page flex flex-wrap items-center justify-between gap-x-8 gap-y-0.5 py-2.5">
+        <Link href="/" transitionTypes={["nav-back"]} className="py-1.5 text-lg font-bold">
           {owner.name}
-        </a>
+        </Link>
         <nav
           aria-label="Main"
-          className="relative flex w-full flex-wrap items-center justify-between gap-x-3 text-[0.9375rem] md:w-auto md:gap-x-7 md:text-[1.0625rem]"
+          className="flex w-full flex-wrap items-center justify-between gap-x-2 text-[0.9375rem] md:w-auto md:gap-x-1 md:text-[1.0625rem]"
         >
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              ref={(element) => {
-                links.current[item.href] = element;
-              }}
-              href={item.href}
-              aria-current={active === item.href ? "location" : undefined}
-              className={`py-2 transition-colors hover:text-ink ${active === item.href ? "text-ink" : "text-ink-muted"}`}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a href="/resume.pdf" className="py-2 text-ink-muted transition-colors hover:text-ink">
+          {navItems.map((item) => {
+            const isCurrent = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isCurrent ? "page" : undefined}
+                className={`-mx-1.5 rounded-lg px-1.5 py-1.5 transition-colors md:mx-0 md:px-3 ${
+                  isCurrent ? "bg-sky font-semibold" : "text-ink-soft hover:bg-paper hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <a
+            href="/resume.pdf"
+            className="-mx-1.5 rounded-lg px-1.5 py-1.5 text-ink-soft transition-colors hover:bg-paper hover:text-ink md:mx-0 md:px-3"
+          >
             Résumé
           </a>
-          <span
-            ref={marker}
-            aria-hidden="true"
-            className="absolute left-0 top-0 h-[3px] rounded-full bg-interface opacity-0 transition-[transform,width,opacity] duration-500 ease-out-strong"
-          />
         </nav>
       </div>
     </header>
