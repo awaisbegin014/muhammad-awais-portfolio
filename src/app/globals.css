@@ -109,15 +109,17 @@
   }
 }
 
-/* Headline */
+/* Headline: each layer is underlined in turn. */
 
 .layer-word {
-  background: linear-gradient(currentColor, currentColor) 0 96% / 0 0.07em no-repeat;
-  transition: background-size 450ms var(--ease-out-strong);
+  background: linear-gradient(currentColor, currentColor) 0 96% / 100% 0.07em no-repeat;
+  animation: underline 700ms calc(700ms + var(--order) * 350ms) var(--ease-out-strong) backwards;
 }
 
-.layer-word[data-active="true"] {
-  background-size: 100% 0.07em;
+@keyframes underline {
+  from {
+    background-size: 0 0.07em;
+  }
 }
 
 .rise {
@@ -131,132 +133,41 @@
   }
 }
 
-/* The three layers in the hero. Each one is offset from the layer in front. */
+/* Portrait: standing in front of a solid shape, with the head above its edge. */
 
-.stack-stage {
-  --shift-x: 0.75rem;
-  --shift-y: 4.25rem;
-  --gap: 0px;
-  max-width: 34rem;
-  perspective: 1300px;
-}
-
-.stack-scene {
+.portrait {
   position: relative;
-  padding-top: calc(var(--shift-y) * 2);
-  transform-style: preserve-3d;
-  transition: transform 500ms var(--ease-out-strong);
+  width: min(100%, 29rem);
+  margin-inline: auto;
 }
 
-.stack-panel {
-  --jump: 0;
-  width: calc(100% - var(--shift-x) * 2);
-  padding: 0.625rem 1.25rem;
-  border-radius: 1rem;
-  /* An active layer lifts up, but never far enough forward to cover the next one. */
-  transform: translate3d(0, calc(var(--jump) * -1rem), calc(var(--gap) * (2 - var(--depth) + var(--jump) * 0.4)));
-  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  animation: fan 1000ms calc(300ms + var(--depth) * 120ms) var(--ease-out-strong) backwards;
-}
-
-.stack-panel[data-active="true"] {
-  --jump: 1;
-}
-
-.stack-data,
-.stack-server {
+.portrait-backdrop {
   position: absolute;
-  top: calc(var(--shift-y) * (2 - var(--depth)));
-  bottom: calc(var(--shift-y) * var(--depth));
-  left: calc(var(--shift-x) * var(--depth));
+  inset: 16% 0 0;
+  border-radius: 2rem;
+  background: var(--color-interface);
+  transform-origin: 50% 100%;
+  animation: backdrop 900ms 150ms var(--ease-out-strong) backwards;
 }
 
-.stack-data {
-  --depth: 2;
-  background: var(--color-data);
+@keyframes backdrop {
+  from {
+    transform: scaleY(0);
+  }
 }
 
-.stack-server {
-  --depth: 1;
-  background: var(--color-server);
-}
-
-.stack-interface {
-  --depth: 0;
+.portrait-photo {
   position: relative;
-  padding-bottom: 1rem;
-  background: white;
-  box-shadow: 0 1.5rem 3.5rem -1rem rgb(43 102 246 / 0.28);
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 2rem 2rem;
+  animation: step-in 1000ms 450ms var(--ease-out-strong) backwards;
 }
 
-@keyframes fan {
+@keyframes step-in {
   from {
     opacity: 0;
-    transform: translate(calc(var(--shift-x) * var(--depth) * -1), calc(var(--shift-y) * var(--depth)));
-  }
-}
-
-.stack-question {
-  padding: 0.4375rem 0.875rem;
-  border-radius: 0.625rem;
-  background: var(--color-sky);
-  font-weight: 500;
-  text-align: left;
-  transition:
-    background-color 200ms,
-    color 200ms,
-    transform 300ms var(--ease-out-strong);
-}
-
-.stack-question:hover {
-  background: var(--color-interface-soft);
-  transform: translateX(0.25rem);
-}
-
-.stack-question[aria-pressed="true"] {
-  background: var(--color-interface);
-  color: white;
-}
-
-.answer {
-  animation: rise 500ms var(--ease-out-strong) both;
-}
-
-/* The request itself, resting on whichever layer is handling it. */
-.stack-light {
-  --depth: 0;
-  position: absolute;
-  top: calc(var(--shift-y) * (2 - var(--depth)) + 0.875rem);
-  left: calc(100% - var(--shift-x) * (2 - var(--depth)) - 2.5rem);
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 0.1875rem solid white;
-  border-radius: 50%;
-  background: var(--color-interface);
-  box-shadow: 0 0.25rem 0.75rem rgb(26 34 51 / 0.3);
-  transform: translateZ(calc(var(--gap) * 3.2));
-  transition:
-    top 420ms cubic-bezier(0.65, 0, 0.35, 1),
-    left 420ms cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-[data-layer="server"] .stack-light {
-  --depth: 1;
-}
-
-[data-layer="data"] .stack-light {
-  --depth: 2;
-}
-
-@media (min-width: 64rem) {
-  .stack-stage {
-    --shift-x: 2.25rem;
-    --gap: calc(36px + var(--spread, 0) * 90px);
-    max-width: none;
-  }
-
-  .stack-scene {
-    transform: rotateX(calc(5deg + var(--lean, 0deg))) rotateY(calc(-14deg + var(--turn, 0deg) - var(--spread, 0) * 14deg));
+    transform: translateY(3rem);
   }
 }
 

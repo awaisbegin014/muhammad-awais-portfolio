@@ -35,19 +35,16 @@ Open [http://localhost:3000](http://localhost:3000).
 ```text
 src/
   app/
-    api/ask/route.ts       Answers the questions in the hero
     api/contact/route.ts   Sends contact form messages
     globals.css            Design tokens and shared styles
     opengraph-image.tsx    Image shown when the site is shared
     page.tsx               Page layout
   components/
-    LiveStack.tsx          The working three-layer app in the hero
     Work.tsx               The project showcase
     RequestTrack.tsx       The steps of one request through a project
     RoleExplorer.tsx       The interactive experience timeline
     PageLoad.tsx           Real load time for the current visit
   data/
-    answers.ts             Questions and answers for the hero
     portfolio.ts           Projects, experience, skills and education
     traces.ts              The steps in each walkthrough
 public/
@@ -65,7 +62,7 @@ Code links in `traces.ts` are pinned to a commit in each project's repository, s
 
 Blue, green and amber always mean interface, server and data. They are defined once in `globals.css`, and the same meaning carries through the hero, the walkthroughs and the skills list. Labels always accompany the colors.
 
-Animation is CSS plus two small hooks, with no animation library, and it respects the reduced-motion setting.
+Animation is CSS plus a small hook, with no animation library, and it respects the reduced-motion setting.
 
 ## Email delivery
 
