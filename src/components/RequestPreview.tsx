@@ -16,13 +16,13 @@ function describe({ sending, status }: Pick<Props, "sending" | "status">): { tex
     : { text: `${status}, not delivered`, mood: "sad" };
 }
 
-/** Shows the request the form will send, updating as the visitor types. */
+/** Shows the request the form will send, updating as the visitor types. Phones skip it: it would sit out of view. */
 export function RequestPreview({ draft, sending, status }: Props) {
   const fields = Object.entries(draft);
   const state = describe({ sending, status });
 
   return (
-    <div aria-hidden="true" className="panel self-start overflow-hidden">
+    <div aria-hidden="true" className="panel hidden self-start overflow-hidden sm:block">
       <div className="border-b-2 border-edge px-4 py-3">
         <p className="font-semibold">What my server receives</p>
         <p className="text-[0.9375rem] text-soft">It writes itself as you type.</p>
