@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, LoaderCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 export function ContactForm() {
@@ -60,15 +59,45 @@ export function ContactForm() {
 
   useEffect(() => { if (feedback) feedbackRef.current?.focus({ preventScroll: true }); }, [feedback]);
 
-  return <form className="contact-form" onSubmit={submit} aria-label="Contact Awais" aria-busy={sending}>
-    <div className="form-row">
-      <label htmlFor="contact-name">Your name<input id="contact-name" name="name" autoComplete="name" placeholder="What should I call you?" minLength={2} maxLength={100} required disabled={sending} /></label>
-      <label htmlFor="contact-email">Email address<input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required disabled={sending} /></label>
-    </div>
-    <label htmlFor="contact-subject">What’s this about?<input id="contact-subject" name="subject" placeholder="A project, an opportunity, a hello…" minLength={2} maxLength={160} required disabled={sending} /></label>
-    <label htmlFor="contact-message">Your message<textarea id="contact-message" name="message" placeholder="A little about what you have in mind." rows={4} minLength={10} maxLength={4000} required disabled={sending} /></label>
-    <div className="form-trap" aria-hidden="true"><label htmlFor="contact-website">Leave this empty<input id="contact-website" name="website" tabIndex={-1} autoComplete="off" /></label></div>
-    <div className="form-submit-row"><p>Send your message straight to my inbox.</p><button type="submit" disabled={sending}>{sending ? <><LoaderCircle className="send-spinner" size={17} aria-hidden="true" />Sending…</> : <>Send email<Send size={18} aria-hidden="true" /></>}</button></div>
-    {feedback && <p ref={feedbackRef} tabIndex={-1} className={`form-feedback ${outcome}`} role={outcome === "error" ? "alert" : "status"}>{outcome === "success" && <Check size={17} aria-hidden="true" />}{feedback}</p>}
-  </form>;
+  return (
+    <form onSubmit={submit} aria-label="Contact Awais" aria-busy={sending} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label htmlFor="contact-name" className="block font-medium">
+          Your name
+          <input id="contact-name" name="name" autoComplete="name" minLength={2} maxLength={100} required disabled={sending} className="field" />
+        </label>
+        <label htmlFor="contact-email" className="block font-medium">
+          Email address
+          <input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required disabled={sending} className="field" />
+        </label>
+      </div>
+      <label htmlFor="contact-subject" className="block font-medium">
+        Subject
+        <input id="contact-subject" name="subject" minLength={2} maxLength={160} required disabled={sending} className="field" />
+      </label>
+      <label htmlFor="contact-message" className="block font-medium">
+        Message
+        <textarea id="contact-message" name="message" rows={6} minLength={10} maxLength={4000} required disabled={sending} className="field resize-y" />
+      </label>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website">
+          Leave this empty
+          <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      <button type="submit" disabled={sending} className="rounded-md bg-ink px-5 py-3 text-lg font-medium text-white hover:bg-ink-soft disabled:opacity-60">
+        {sending ? "Sending…" : "Send message"}
+      </button>
+      {feedback && (
+        <p
+          ref={feedbackRef}
+          tabIndex={-1}
+          role={outcome === "error" ? "alert" : "status"}
+          className={`font-medium ${outcome === "error" ? "text-error" : "text-server"}`}
+        >
+          {feedback}
+        </p>
+      )}
+    </form>
+  );
 }
