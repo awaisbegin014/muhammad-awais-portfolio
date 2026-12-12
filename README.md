@@ -2,7 +2,7 @@
 
 The source for [muhammad-awais-dev.vercel.app](https://muhammad-awais-dev.vercel.app).
 
-Each project on the page follows one real action, such as closing an issue or submitting answers, from the interface through the server to the database. Every step links to the lines of code that do the work.
+Each project page follows one real action from the interface through the server to the data, with links to the lines of code that do the work.
 
 ## Stack
 
@@ -30,23 +30,30 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run test:contact` | Tests the contact API without sending email |
 | `npm run build` | Creates a production build |
 
+## Pages
+
+| Route | Content |
+| --- | --- |
+| `/` | Introduction, selected projects, experience, skills, education, community and awards |
+| `/projects` | Every project |
+| `/projects/[slug]` | The problem, what I built, one decision and a request followed through the code |
+| `/contact` | Contact form with a live preview of the request it sends |
+
 ## Project structure
 
 ```text
 src/
-  app/
-    api/contact/route.ts   Sends contact form messages
-    globals.css            Design tokens and shared styles
-    opengraph-image.tsx    Image shown when the site is shared
-    page.tsx               Page layout
+  app/                     Routes, metadata and the contact API
+    globals.css            Colors, shared styles and animations
   components/
-    Work.tsx               The project showcase
+    GitGraph.tsx           Experience drawn as a Git history
     RequestTrack.tsx       The steps of one request through a project
-    RoleExplorer.tsx       The interactive experience timeline
-    PageLoad.tsx           Real load time for the current visit
+    RequestPreview.tsx     Live preview of the contact request
+    ProjectShot.tsx        Screenshot that moves between the list and a project page
   data/
-    portfolio.ts           Projects, experience, skills and education
-    traces.ts              The steps in each walkthrough
+    portfolio.ts           Contact details, jobs, skills, education and community
+    projects.ts            Project pages
+    traces.ts              The steps in each request walkthrough
 public/
   projects/                Project screenshots
   resume.pdf
@@ -54,15 +61,15 @@ public/
 
 ## Editing content
 
-Page content lives in `src/data/portfolio.ts` and the walkthroughs in `src/data/traces.ts`.
+All content lives in `src/data`. Adding an entry to `projects.ts` creates its page.
 
-Code links in `traces.ts` are pinned to a commit in each project's repository, so later changes there don't shift the line numbers. To point at newer code, update the commit hash and check the line ranges.
+Walkthroughs in `traces.ts` should only link to code I wrote. The links are pinned to a commit in each repository, so later changes there don't shift the line numbers. To point at newer code, update the commit hash and check the line ranges.
 
 ## Design notes
 
-Blue, green and amber always mean interface, server and data. They are defined once in `globals.css`, and the same meaning carries through the hero, the walkthroughs and the skills list. Labels always accompany the colors.
+Backgrounds are white, off-white and four pastels. Blue, green and yellow always mean interface, server and data, and a label always goes with the color. Each pastel has a deeper shade for text and lines.
 
-Animation is CSS plus a small hook, with no animation library, and it respects the reduced-motion setting.
+Page changes use React's `<ViewTransition>`. Other animation is CSS plus one small hook. Everything respects the reduced-motion setting, and the content stays readable without JavaScript.
 
 ## Email delivery
 
