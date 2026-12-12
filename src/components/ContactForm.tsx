@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-import { Bit, type Mood } from "./Bit";
 import { RequestPreview } from "./RequestPreview";
 
 type Draft = { name: string; email: string; subject: string; message: string };
@@ -78,8 +77,6 @@ export function ContactForm() {
     if (field.name in emptyDraft) setDraft((current) => ({ ...current, [field.name]: field.value }));
   }
 
-  const mood: Mood = sending ? "busy" : outcome === "success" ? "happy" : outcome === "error" ? "sad" : "idle";
-
   return (
     <div className="mt-10 grid gap-10 xl:grid-cols-[3fr_2fr] xl:gap-12">
       <form
@@ -127,10 +124,7 @@ export function ContactForm() {
           </p>
         )}
       </form>
-      <div className="xl:self-start">
-        <Bit mood={mood} className="mx-auto -mb-1 w-28" />
-        <RequestPreview draft={draft} sending={sending} status={status} />
-      </div>
+      <RequestPreview draft={draft} sending={sending} status={status} />
     </div>
   );
 }

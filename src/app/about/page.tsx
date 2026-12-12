@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { PageHeading } from "@/components/PageHeading";
 import { PageTransition } from "@/components/PageTransition";
 import { PixelIcon } from "@/components/PixelIcon";
 import { awards, community, education, owner, skillGroups } from "@/data/portfolio";
 import { layers } from "@/data/traces";
-
-import portrait from "../../../public/portrait.webp";
 
 const description = "Who Muhammad Awais is, the tools used, education, community work and awards.";
 
@@ -21,20 +18,13 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PageTransition>
-      <div className="grid items-end gap-x-12 gap-y-8 md:grid-cols-[3fr_2fr]">
-        <div className="self-center">
-          <PageHeading icon="person" title="About me">
-            I&apos;m {owner.name}, a full-stack developer at Yellow Solutions in Karachi.
-          </PageHeading>
-          <p className="mt-4 max-w-[54ch]">
-            I work full-time while finishing my Computer Science degree, and I lead Git and GitHub workshops on campus.
-            I build client websites, internal business systems and apps that several companies share.
-          </p>
-        </div>
-        <div className="panel mx-auto w-full max-w-80 overflow-hidden pt-6">
-          <Image src={portrait} alt={owner.name} preload quality={90} sizes="320px" className="h-auto w-full" />
-        </div>
-      </div>
+      <PageHeading icon="person" title="About me">
+        I&apos;m {owner.name}, a full-stack developer at Yellow Solutions in Karachi.
+      </PageHeading>
+      <p className="mt-4 max-w-[60ch]">
+        I work full-time while finishing my Computer Science degree, and I lead Git and GitHub workshops on campus. I
+        build client websites, internal business systems and apps that several companies share.
+      </p>
 
       <section aria-labelledby="skills-heading" className="mt-14">
         <h2 id="skills-heading" className="section-title">

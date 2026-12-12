@@ -25,7 +25,7 @@ export function Sidebar() {
     >
       <div className="px-5 pt-4 lg:px-4 lg:pt-6">
         <Link href="/" transitionTypes={["nav-back"]} className="flex items-center gap-3 rounded-lg">
-          <Bit className="w-9" />
+          <Bit className="size-9" />
           <span className="font-display text-xl font-bold leading-tight">{owner.name}</span>
         </Link>
         <p className="mt-5 hidden border-y-2 border-edge py-4 text-soft lg:block">

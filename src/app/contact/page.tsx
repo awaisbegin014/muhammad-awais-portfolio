@@ -26,7 +26,7 @@ export default function ContactPage() {
   return (
     <PageTransition>
       <PageHeading icon="mail" title="Contact">
-        Tell me about a role, a project or a question. Bit will carry your message straight to my inbox.
+        Tell me about a role, a project or a question. Your message goes straight to my inbox.
       </PageHeading>
       <ContactForm />
       <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-edge pt-6">

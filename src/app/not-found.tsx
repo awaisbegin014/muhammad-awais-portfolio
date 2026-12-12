@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <PageTransition>
-      <Bit mood="sad" className="w-36" />
-      <h1 className="page-title mt-6">This page didn&apos;t build.</h1>
-      <p className="lead mt-3 max-w-[44ch]">Bit checked every box on the belt and couldn&apos;t find it.</p>
+      <Bit mood="sad" className="size-20" />
+      <h1 className="page-title mt-6">Page not found</h1>
+      <p className="lead mt-3 max-w-[44ch]">The address may have changed, or the page never existed.</p>
       <Link href="/" className="button mt-7">
         Back to the home page
       </Link>
