@@ -238,7 +238,6 @@ export const projects: Project[] = [
     name: "Guilty by Data",
     tech: ["React.js", "Supabase", "Vercel"],
     featured: true,
-    live: "https://guilty-by-data.vercel.app/",
     github: "https://github.com/awaisbegin014/Guilty-by-Data",
     description: [
       "Designed data-analysis questions and built the competition platform for participants to access challenges and submit solutions.",
