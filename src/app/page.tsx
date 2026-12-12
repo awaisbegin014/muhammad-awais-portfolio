@@ -1,22 +1,41 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { PageTransition } from "@/components/PageTransition";
 import { Pipeline } from "@/components/Pipeline";
 import { ProjectCard } from "@/components/ProjectCard";
-import { jobs } from "@/data/portfolio";
+import { jobs, owner } from "@/data/portfolio";
 import { projects } from "@/data/projects";
+
+import portrait from "../../public/portrait.webp";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (
     <PageTransition>
-      <h1 className="page-title">Hey, I&apos;m Awais.</h1>
-      <p className="lead mt-3 max-w-[44ch]">
-        I&apos;m a full-stack developer. I take products from the first line of code to something people use.
-      </p>
-      <div className="mt-7">
+      <div className="grid items-center gap-x-12 gap-y-8 md:grid-cols-[1fr_auto]">
+        <div>
+          <h1 className="page-title">Hey, I&apos;m Awais.</h1>
+          <p className="lead mt-4 max-w-[40ch]">
+            I&apos;m a full-stack developer at Yellow Solutions in Karachi. I take products from the first line of code
+            to something people use.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/projects" className="button">
+              See my projects
+            </Link>
+            <Link href="/contact" className="link">
+              Get in touch
+            </Link>
+          </div>
+        </div>
+        <div className="panel w-60 overflow-hidden pt-5 md:w-72">
+          <Image src={portrait} alt={owner.name} preload quality={90} sizes="288px" className="h-auto w-full" />
+        </div>
+      </div>
+      <div className="mt-10">
         <Pipeline />
       </div>
 

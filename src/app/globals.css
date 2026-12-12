@@ -162,91 +162,15 @@
   transform: translateY(-4px);
 }
 
-/* Bit, the robot. */
+/* The stages on the home page appear in order, once. */
 
-.bit-eyes {
-  transform: translate(var(--look-x, 0px), var(--look-y, 0px));
-  transition: transform 120ms linear;
+.stage {
+  animation: fade 500ms calc(var(--order) * 180ms) backwards;
 }
 
-.bit-blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 5s infinite;
-}
-
-.bit-arm {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: swing 3s ease-in-out infinite;
-}
-
-.bit-antenna {
-  animation: glow 2s ease-in-out infinite;
-}
-
-@keyframes blink {
-  0%,
-  94%,
-  100% {
-    transform: scaleY(1);
-  }
-  97% {
-    transform: scaleY(0.1);
-  }
-}
-
-@keyframes swing {
-  50% {
-    transform: rotate(-14deg);
-  }
-}
-
-@keyframes glow {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* The pipeline on the home page. */
-
-.belt-boxes {
-  animation: carry 26s linear infinite;
-}
-
-@keyframes carry {
-  from {
-    transform: translateX(-920px);
-  }
-}
-
-.belt-marks {
-  animation: roll 1.13s linear infinite;
-}
-
-@keyframes roll {
-  to {
-    stroke-dashoffset: -40;
-  }
-}
-
-.typing {
-  stroke-dasharray: 70;
-  animation: type 4s steps(14) infinite;
-}
-
-@keyframes type {
-  from {
-    stroke-dashoffset: 70;
-  }
-  40%,
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.lamp {
-  animation: glow 1.4s steps(2) infinite;
+.stage-line {
+  transform-origin: 0 50%;
+  animation: draw 400ms calc(var(--order) * 180ms + 150ms) var(--ease-out-strong) backwards;
 }
 
 /* Experience drawn as a Git graph, growing from the oldest commit upwards. */

@@ -32,7 +32,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Theme: the build pipeline
 
-The site is built around one idea: code is written, built, tested and shipped. Bit, a small robot, runs the pipeline.
+The site is built around one idea: code is written, built, tested and shipped. Keep it quiet. The theme shows in small details, not in large illustrations.
 
 Keep to these rules when changing anything:
 
@@ -40,8 +40,8 @@ Keep to these rules when changing anything:
 2. **One box.** Every card and frame uses the `panel` utility: same border, corner and fill.
 3. **One frame.** Every page sits beside the sidebar and opens with `PageHeading`.
 4. **One kind of icon.** Icons are 12 by 12 pixel grids in `PixelIcon.tsx`, in ink and accent.
-5. **One character.** Use Bit for moments that need a person, such as the pipeline, the contact form and the not-found page.
-6. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the pictures and the small details.
+5. **One mark.** `Bit.tsx` is the logo. Its eyes may show a result, as in the contact form, but it stays small.
+6. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the small details.
 
 Bricolage Grotesque is for headings, Instrument Sans for text and JetBrains Mono for real code and labels only.
 
@@ -49,7 +49,7 @@ Bricolage Grotesque is for headings, Instrument Sans for text and JetBrains Mono
 
 | Route | Content |
 | --- | --- |
-| `/` | Introduction, the pipeline, projects and work history |
+| `/` | Introduction, the four stages, projects and work history |
 | `/projects` | Every project |
 | `/projects/[slug]` | The problem, what I built, one decision and a request followed through the code |
 | `/experience` | Jobs drawn as a Git history |
@@ -63,8 +63,8 @@ src/
   app/                     Routes, metadata and the contact API
     globals.css            Theme tokens, shared styles and animations
   components/
-    Pipeline.tsx           The animated scene on the home page
-    Bit.tsx                The robot and its moods
+    Pipeline.tsx           The four stages on the home page
+    Bit.tsx                The logo
     PixelIcon.tsx          The icon set
     Sidebar.tsx            The frame around every page
     GitGraph.tsx           Experience drawn as a Git history
