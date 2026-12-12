@@ -122,25 +122,25 @@ export function GitGraph({ jobs, degree }: { jobs: [Experience, Experience, Expe
         {entry(jobs[0], yellow)}
       </Row>
       <Row order={7} lanes={<>{main}<Line lane="first" color={yellow.line} /><Curve lane="second" color={auton8.text} direction="merge" /></>}>
-        <div className="h-12" />
+        <div className="h-9 sm:h-12" />
       </Row>
       <Row order={6} lanes={<>{main}<Line lane="first" color={yellow.line} /><Line lane="second" color={auton8.line} /></>}>
         {entry(jobs[1], auton8)}
       </Row>
       <Row order={5} lanes={<>{main}<Line lane="first" color={yellow.line} /><Curve lane="second" color={auton8.text} direction="split" /></>}>
-        <div className="h-12" />
+        <div className="h-9 sm:h-12" />
       </Row>
       <Row order={4} lanes={<>{main}<Curve lane="first" color={yellow.text} direction="split" /></>}>
-        <div className="h-12" />
+        <div className="h-9 sm:h-12" />
       </Row>
       <Row order={3} lanes={<>{main}<Curve lane="first" color={boxtech.text} direction="merge" /></>}>
-        <div className="h-12" />
+        <div className="h-9 sm:h-12" />
       </Row>
       <Row order={2} lanes={<>{main}<Line lane="first" color={boxtech.line} /></>}>
         {entry(jobs[2], boxtech)}
       </Row>
       <Row order={1} lanes={<>{main}<Curve lane="first" color={boxtech.text} direction="split" /></>}>
-        <div className="h-12" />
+        <div className="h-9 sm:h-12" />
       </Row>
       <Row order={0} lanes={<Line lane="main" color="bg-deep" to="calc(100% - 0.95rem)" />}>
         <div className="relative -ml-[var(--gutter)] pl-[var(--gutter)]">

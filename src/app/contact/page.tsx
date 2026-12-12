@@ -15,8 +15,10 @@ export const metadata: Metadata = {
   openGraph: { title: "Contact", description, url: "/contact" },
 };
 
+// Phones open their own mail app. Computers often have none set up, so they get Gmail.
 const links = [
-  { label: owner.email, href: gmailComposeUrl({ to: owner.email }), external: true },
+  { label: owner.email, href: `mailto:${owner.email}`, external: false, show: "sm:hidden" },
+  { label: owner.email, href: gmailComposeUrl({ to: owner.email }), external: true, show: "max-sm:hidden" },
   { label: owner.phone, href: owner.phoneHref, external: false },
   { label: "LinkedIn", href: owner.linkedin, external: true },
   { label: "GitHub", href: owner.github, external: true },
@@ -29,12 +31,12 @@ export default function ContactPage() {
         Tell me about a role, a project or a question. Your message goes straight to my inbox.
       </PageHeading>
       <ContactForm />
-      <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-edge pt-6">
+      <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-1 border-t-2 border-edge pt-6">
         {links.map((link) => (
-          <li key={link.label}>
+          <li key={link.href} className={link.show}>
             <a
               href={link.href}
-              className="link break-all"
+              className="link inline-block break-all py-2"
               {...(link.external && { target: "_blank", rel: "noreferrer" })}
             >
               {link.label}

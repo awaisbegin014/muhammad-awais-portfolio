@@ -38,12 +38,14 @@ Keep to these rules when changing anything:
 
 1. **One color family and one accent.** Use the tokens in `globals.css`. The accent marks links, the current page and whatever is active.
 2. **One box.** Every card and frame uses the `panel` utility: same border, corner and fill.
-3. **One frame.** Every page sits beside the sidebar and opens with `PageHeading`.
+3. **One frame.** Every page has the same menu and opens with `PageHeading`. The menu is a sidebar on computers, a top bar on tablets and a bottom bar on phones.
 4. **One kind of icon.** Icons are 12 by 12 pixel grids in `PixelIcon.tsx`, in ink and accent.
 5. **One mark.** `Bit.tsx` is the logo. Its eyes may show a result, as in the contact form, but it stays small.
 6. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the small details.
 
 Bricolage Grotesque is for headings, Instrument Sans for text and JetBrains Mono for real code and labels only.
+
+On phones, anything that runs left to right on a computer runs top to bottom instead, and buttons are large enough to tap. Check changes at 320, 375, 768 and 1024 pixels wide.
 
 ## Pages
 

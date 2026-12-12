@@ -41,7 +41,7 @@ export default function ProjectsPage() {
                   {project.team}. {project.tech.join(", ")}.
                 </p>
               </div>
-              <p className="flex gap-x-5 self-center">
+              <p className="flex gap-x-6 self-center [&>a]:py-2">
                 {project.live && (
                   <a href={project.live} target="_blank" rel="noreferrer" className="link">
                     Visit<span className="sr-only"> {project.name}</span>

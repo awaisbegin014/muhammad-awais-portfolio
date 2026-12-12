@@ -38,11 +38,11 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <PageTransition>
       <article>
-        <Link href="/projects" transitionTypes={["nav-back"]} className="link">
+        <Link href="/projects" transitionTypes={["nav-back"]} className="link inline-block py-1.5">
           All projects
         </Link>
 
-        <header className="mt-6">
+        <header className="mt-5">
           <h1 className="page-title flex items-center gap-4">
             <ViewTransition name={`icon-${project.slug}`} share="morph" default="none">
               <span className="inline-block shrink-0">
@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: Props) {
             <a href={project.live} target="_blank" rel="noreferrer" className="button">
               Visit the site
             </a>
-            <a href={project.github} target="_blank" rel="noreferrer" className="link">
+            <a href={project.github} target="_blank" rel="noreferrer" className="link py-2">
               Source code
             </a>
           </div>
@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         </div>
 
-        <section className="panel mt-10 p-6 md:p-8">
+        <section className="panel mt-10 p-5 sm:p-6 md:p-8">
           <h2 className="text-2xl">{project.decision.title}</h2>
           <p className="mt-3 max-w-[66ch]">{project.decision.text}</p>
         </section>
@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: Props) {
           <Link
             href={`/projects/${next.slug}`}
             transitionTypes={["nav-forward"]}
-            className="link mt-1 inline-block font-display text-2xl"
+            className="link inline-block py-1.5 font-display text-2xl"
           >
             {next.name}
           </Link>

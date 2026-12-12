@@ -30,14 +30,14 @@ export default function AboutPage() {
         <h2 id="skills-heading" className="section-title">
           What I build with
         </h2>
-        <dl className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <dl className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
           {skillGroups.map((group) => (
-            <div key={group.title} className="panel p-5">
+            <div key={group.title} className="panel p-4 sm:p-5">
               <dt className="flex items-center gap-3 font-display text-xl font-bold">
                 {group.layer && <PixelIcon name={layers[group.layer].icon} />}
                 {group.title}
               </dt>
-              <dd className="mt-2">{group.skills.join(", ")}</dd>
+              <dd className="mt-1.5 sm:mt-2">{group.skills.join(", ")}</dd>
             </div>
           ))}
         </dl>

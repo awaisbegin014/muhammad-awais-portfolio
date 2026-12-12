@@ -27,9 +27,24 @@
 @layer base {
   html {
     scroll-padding-top: 1.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Keeps focused elements clear of the fixed menu: bottom on phones, top on tablets. */
+  @media (width < 40rem) {
+    html {
+      scroll-padding-bottom: 5.5rem;
+    }
+  }
+
+  @media (40rem <= width < 64rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
   }
 
   body {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     background: var(--color-paper);
     color: var(--color-ink);
     font-size: 1.0625rem;
@@ -68,7 +83,7 @@
 }
 
 @utility page-title {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-size: max(min(10.5vw, 2.5rem), min(5vw, 3.5rem));
   font-weight: 800;
   line-height: 1.05;
 }
@@ -113,22 +128,35 @@
     background-color 200ms,
     color 200ms;
 
-  &:hover:not(:disabled) {
-    background: transparent;
-    color: var(--color-ink);
+  /* On touch screens a hover style would stay on after the tap. */
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: transparent;
+      color: var(--color-ink);
+    }
+  }
+
+  &:active:not(:disabled) {
+    background: var(--color-soft);
+    color: var(--color-light);
   }
 }
 
 @utility button-quiet {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: 0.4375rem 0.75rem;
   border: 2px solid var(--color-edge);
   border-radius: 0.5rem;
   background: var(--color-card);
   font-weight: 600;
   transition: border-color 200ms;
 
-  &:hover {
+  @media (width >= 40rem) {
+    padding-block: 0.25rem;
+  }
+
+  &:hover,
+  &:active {
     border-color: var(--color-soft);
   }
 }
@@ -162,15 +190,25 @@
   transform: translateY(-4px);
 }
 
-/* The stages on the home page appear in order, once. */
+.lift:has(a:active) {
+  border-color: var(--color-soft);
+}
+
+/* The stages on the home page appear in order, once. They run down on phones and across on wider screens. */
 
 .stage {
   animation: fade 500ms calc(var(--order) * 180ms) backwards;
 }
 
 .stage-line {
-  transform-origin: 0 50%;
-  animation: draw 400ms calc(var(--order) * 180ms + 150ms) var(--ease-out-strong) backwards;
+  transform-origin: 0 0;
+  animation: draw-down 400ms calc(var(--order) * 180ms + 150ms) var(--ease-out-strong) backwards;
+}
+
+@media (width >= 40rem) {
+  .stage-line {
+    animation-name: draw;
+  }
 }
 
 /* Experience drawn as a Git graph, growing from the oldest commit upwards. */
@@ -226,11 +264,34 @@
   }
 }
 
-/* Project walkthrough: each stage switches on as the request reaches it. */
+/*
+ * Project walkthrough: each stage switches on as the request reaches it. The
+ * request runs down beside the stages, or across above them when they fit in a row.
+ */
 
 .track-line {
-  transform-origin: 0 50%;
-  animation: draw calc(var(--steps) * 420ms) linear backwards;
+  transform-origin: 0 0;
+  animation: draw-down calc(var(--steps) * 420ms) linear backwards;
+}
+
+.track-box {
+  top: calc(100% - 1.25rem);
+  left: 50%;
+  translate: -50% 0;
+  animation: travel-down calc(var(--steps) * 420ms) linear backwards;
+}
+
+@media (width >= 80rem) {
+  .track-line {
+    animation-name: draw;
+  }
+
+  .track-box {
+    top: 50%;
+    left: calc(100% - 1.25rem);
+    translate: 0 -50%;
+    animation-name: travel;
+  }
 }
 
 @keyframes draw {
@@ -239,16 +300,21 @@
   }
 }
 
-.track-box {
-  animation: travel calc(var(--steps) * 420ms) linear both;
+@keyframes draw-down {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 @keyframes travel {
   from {
     left: 0;
   }
-  to {
-    left: calc(100% - 1.25rem);
+}
+
+@keyframes travel-down {
+  from {
+    top: 0;
   }
 }
 

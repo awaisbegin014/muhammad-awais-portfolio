@@ -78,7 +78,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="mt-10 grid gap-10 xl:grid-cols-[3fr_2fr] xl:gap-12">
+    <div className="mt-8 grid gap-10 sm:mt-10 xl:grid-cols-[3fr_2fr] xl:gap-12">
       <form
         onSubmit={submit}
         onInput={updateDraft}
@@ -110,7 +110,7 @@ export function ContactForm() {
             <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
-        <button type="submit" disabled={sending} className="button disabled:opacity-60">
+        <button type="submit" disabled={sending} className="button w-full disabled:opacity-60 sm:w-auto">
           {sending ? "Sending…" : "Send message"}
         </button>
         {feedback && (
