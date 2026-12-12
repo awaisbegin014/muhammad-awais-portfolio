@@ -12,7 +12,6 @@
 
   /* One color per layer of the stack, with a darker shade for text. */
   --color-interface: #2b66f6;
-  --color-interface-soft: #cddcff;
   --color-server: #34d3a2;
   --color-server-text: #07835e;
   --color-data: #ffb83d;
