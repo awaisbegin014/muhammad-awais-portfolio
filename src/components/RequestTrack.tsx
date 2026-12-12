@@ -1,11 +1,14 @@
-import { Fragment, type CSSProperties } from "react";
+"use client";
+
+import { Fragment, useRef, useState, type CSSProperties } from "react";
 
 import { layers, type Layer, type Trace } from "@/data/traces";
+import { useWaiting } from "@/hooks/useWaiting";
 
-const fill: Record<Layer, string> = {
-  interface: "bg-interface text-white",
-  server: "bg-server",
-  data: "bg-data",
+const style: Record<Layer, { card: string; label: string }> = {
+  interface: { card: "bg-sky", label: "text-sky-text" },
+  server: { card: "bg-sage", label: "text-sage-text" },
+  data: { card: "bg-butter", label: "text-butter-text" },
 };
 
 /** A file name and line number that can wrap between words instead of inside them. */
@@ -20,34 +23,49 @@ function CodeReference({ label }: { label: string }) {
 
 /** One real action, lighting up each layer it passes through. */
 export function RequestTrack({ trace }: { trace: Trace }) {
+  const root = useRef<HTMLDivElement>(null);
+  const waiting = useWaiting(root);
+  // Changing the key restarts the animation.
+  const [run, setRun] = useState(0);
+
   return (
-    <div style={{ "--steps": trace.steps.length } as CSSProperties}>
-      <div aria-hidden="true" className="relative mb-4 h-1 rounded-full bg-line">
-        <div className="track-line h-full rounded-full bg-ink" />
-        <span className="track-light absolute top-1/2 -ml-2 -mt-2 size-4 rounded-full bg-ink ring-4 ring-white" />
+    <div ref={root} data-waiting={waiting} style={{ "--steps": trace.steps.length } as CSSProperties}>
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <p className="text-lg">{trace.action}</p>
+        <button type="button" onClick={() => setRun((value) => value + 1)} className="link">
+          Replay
+        </button>
       </div>
-      <ol className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 pt-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
-        {trace.steps.map((step, index) => (
-          <li
-            key={step.title}
-            className={`track-step relative flex w-64 shrink-0 snap-start flex-col rounded-xl p-4 lg:w-auto ${fill[step.layer]}`}
-            style={{ "--order": index } as CSSProperties}
-          >
-            <p className="text-[0.9375rem]">{layers.find((layer) => layer.id === step.layer)?.label}</p>
-            <h4 className="mt-0.5 text-lg font-bold leading-snug">{step.title}</h4>
-            <p className="mb-3 mt-1.5 text-[0.9375rem] leading-normal">{step.detail}</p>
-            <a
-              href={step.source.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-auto max-w-full self-start [overflow-wrap:anywhere] font-mono text-[0.8125rem] font-medium underline underline-offset-4 hover:decoration-2"
+      <div key={run}>
+        <div aria-hidden="true" className="relative mb-4 h-1 rounded-full bg-line">
+          <div className="track-line h-full rounded-full bg-lilac-line" />
+          <span className="track-light absolute top-1/2 -ml-2 -mt-2 size-4 rounded-full bg-lilac-text ring-4 ring-white" />
+        </div>
+        <ol className="grid gap-3 lg:grid-cols-5">
+          {trace.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className={`track-step flex flex-col rounded-xl p-4 ${style[step.layer].card}`}
+              style={{ "--order": index } as CSSProperties}
             >
-              <CodeReference label={step.source.label} />
-              <span className="sr-only">, view the code on GitHub</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+              <p className={`font-semibold ${style[step.layer].label}`}>
+                {layers.find((layer) => layer.id === step.layer)?.label}
+              </p>
+              <h3 className="mt-0.5 text-lg font-bold leading-snug">{step.title}</h3>
+              <p className="mb-3 mt-1.5 text-[0.9375rem] leading-normal">{step.detail}</p>
+              <a
+                href={step.source.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-auto max-w-full self-start font-mono text-[0.8125rem] underline underline-offset-4 [overflow-wrap:anywhere] hover:decoration-2"
+              >
+                <CodeReference label={step.source.label} />
+                <span className="sr-only">, view the code on GitHub</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }
