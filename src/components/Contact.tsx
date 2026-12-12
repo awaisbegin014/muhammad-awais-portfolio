@@ -13,21 +13,21 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="bg-navy-950 pb-12 pt-24 text-white md:pt-32">
-      <div className="page grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-14">
+    <section id="contact" aria-labelledby="contact-heading" className="page pb-8 pt-4">
+      <div className="grid gap-9 rounded-3xl bg-interface p-6 text-white sm:p-10 lg:grid-cols-[2fr_3fr] lg:gap-14 lg:p-12">
         <div>
           <h2 id="contact-heading" className="section-heading">
-            Contact
+            Let&apos;s build something
           </h2>
-          <p className="mt-3 max-w-[40ch] text-xl text-mist">
+          <p className="mt-3 max-w-[36ch] text-lg">
             Tell me about a role or a project. The form goes straight to my inbox.
           </p>
-          <ul className="mt-6">
+          <ul className="mt-5">
             {links.map((link) => (
-              <li key={link.label}>
+              <li key={link.label} className="py-1.5">
                 <a
                   href={link.href}
-                  className="link-light inline-block break-all py-2"
+                  className="link break-all"
                   {...(link.external && { target: "_blank", rel: "noreferrer" })}
                 >
                   {link.label}
@@ -38,7 +38,8 @@ export function Contact() {
         </div>
         <ContactForm />
       </div>
-      <footer className="page mt-24 border-t border-navy-700 pt-8">
+      <footer className="mt-6 flex flex-wrap justify-between gap-x-8 gap-y-1 text-ink-muted">
+        <p>{owner.name}, Karachi</p>
         <PageLoad />
       </footer>
     </section>

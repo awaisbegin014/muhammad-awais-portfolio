@@ -7,9 +7,9 @@ import type { Layer } from "@/data/traces";
 import { useWaiting } from "@/hooks/useWaiting";
 
 const background: Record<Layer, string> = {
-  interface: "bg-interface-bright",
-  server: "bg-server-bright",
-  data: "bg-data-bright",
+  interface: "bg-interface text-white",
+  server: "bg-server",
+  data: "bg-data",
 };
 
 /** The three layers from the hero, dealt out side by side. */
@@ -22,11 +22,11 @@ export function SkillLayers({ groups }: { groups: (SkillGroup & { layer: Layer }
       {groups.map((group, index) => (
         <div
           key={group.title}
-          className={`skill-layer rounded-2xl p-6 md:p-8 ${background[group.layer]}`}
-          style={{ "--index": index, zIndex: groups.length - index } as React.CSSProperties}
+          className={`skill-layer rounded-2xl p-6 ${background[group.layer]}`}
+          style={{ "--order": index, zIndex: groups.length - index } as React.CSSProperties}
         >
           <dt className="text-2xl font-bold">{group.title}</dt>
-          <dd className="mt-3 text-lg">{group.skills.join(", ")}</dd>
+          <dd className="mt-2 text-lg">{group.skills.join(", ")}</dd>
         </div>
       ))}
     </dl>

@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 import { owner } from "@/data/portfolio";
 import type { Layer } from "@/data/traces";
 
 import { LiveStack } from "./LiveStack";
+
+const order = (value: number) => ({ "--order": value }) as CSSProperties;
 
 export function Hero() {
   const [layer, setLayer] = useState<Layer | null>(null);
@@ -18,34 +20,38 @@ export function Hero() {
   );
 
   return (
-    <section id="top" className="overflow-hidden bg-navy-950 text-white">
-      <div className="page grid items-center gap-14 pb-20 pt-12 lg:min-h-[calc(100svh-4.25rem)] lg:grid-cols-[11fr_10fr] lg:gap-12 lg:py-14">
+    <section id="top" className="overflow-hidden bg-sky">
+      <div className="page grid items-center gap-12 pb-16 pt-10 lg:min-h-[min(calc(100svh-3.75rem),46rem)] lg:grid-cols-[6fr_5fr] lg:gap-10 lg:py-8">
         <div>
-          <h1 className="text-[2.75rem] font-bold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
-            <span className="rise block">I build the {word("interface", "interface", "text-interface-bright")},</span>
-            <span className="rise rise-2 block">the {word("server", "server", "text-server-bright")} and</span>
-            <span className="rise rise-3 block">the {word("data", "database", "text-data-bright")}.</span>
+          <h1 className="text-[2.75rem] font-bold leading-[1.05] tracking-tight sm:text-6xl xl:text-[4.125rem]">
+            <span className="rise block">I build the {word("interface", "interface", "text-interface")},</span>
+            <span className="rise block" style={order(1)}>
+              the {word("server", "server", "text-server-text")} and
+            </span>
+            <span className="rise block" style={order(2)}>
+              the {word("data", "database", "text-data-text")}.
+            </span>
           </h1>
-          <div className="rise rise-4 mt-8 flex items-start gap-5">
+          <div className="rise mt-7 flex items-center gap-5" style={order(4)}>
             <Image
               src="/profile.jpg"
               width={400}
               height={400}
               priority
-              sizes="80px"
+              sizes="96px"
               alt=""
-              className="size-16 shrink-0 rounded-full object-cover sm:size-20"
+              className="size-20 shrink-0 rounded-full object-cover sm:size-24"
             />
-            <p className="max-w-[48ch] text-lg text-mist">
-              I&apos;m {owner.name}, a full-stack developer at Yellow Solutions in Karachi. This is a working app:
-              ask it a question and follow the request.
+            <p className="max-w-[44ch] text-lg text-ink-muted">
+              I&apos;m <strong className="font-semibold text-ink">{owner.name}</strong>, a full-stack developer at
+              Yellow Solutions in Karachi. Ask a question and watch the request travel.
             </p>
           </div>
-          <div className="rise rise-5 mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-lg">
-            <a href="#work" className="button bg-white text-navy-950 hover:bg-interface-bright">
+          <div className="rise mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-lg" style={order(5)}>
+            <a href="#work" className="button bg-ink text-white hover:bg-interface">
               See my work
             </a>
-            <a href="#contact" className="link-light py-2">
+            <a href="#contact" className="link">
               Get in touch
             </a>
           </div>

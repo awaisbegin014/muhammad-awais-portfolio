@@ -42,9 +42,10 @@ src/
     page.tsx               Page layout
   components/
     LiveStack.tsx          The working three-layer app in the hero
-    RequestTrace.tsx       The scroll-driven project walkthrough
-    Timeline.tsx           The experience chart
-    PageLoad.tsx           Real load timing for the current visit
+    Work.tsx               The project showcase
+    RequestTrack.tsx       The steps of one request through a project
+    RoleExplorer.tsx       The interactive experience timeline
+    PageLoad.tsx           Real load time for the current visit
   data/
     answers.ts             Questions and answers for the hero
     portfolio.ts           Projects, experience, skills and education
@@ -62,9 +63,9 @@ Code links in `traces.ts` are pinned to a commit in each project's repository, s
 
 ## Design notes
 
-Blue, green and amber always mean interface, server and data. They are defined once in `globals.css`, and the same meaning carries through the walkthroughs, the load timing and the skills list. Labels always accompany the colors.
+Blue, green and amber always mean interface, server and data. They are defined once in `globals.css`, and the same meaning carries through the hero, the walkthroughs and the skills list. Labels always accompany the colors.
 
-Animation is CSS plus a small scroll hook, with no animation library. It respects the reduced-motion setting, and all content except the hero's answers is readable without JavaScript.
+Animation is CSS plus two small hooks, with no animation library, and it respects the reduced-motion setting.
 
 ## Email delivery
 

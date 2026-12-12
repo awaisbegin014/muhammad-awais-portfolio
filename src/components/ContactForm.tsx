@@ -60,8 +60,8 @@ export function ContactForm() {
   useEffect(() => { if (feedback) feedbackRef.current?.focus({ preventScroll: true }); }, [feedback]);
 
   return (
-    <form onSubmit={submit} aria-label="Contact Awais" aria-busy={sending} className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} aria-label="Contact Awais" aria-busy={sending} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <label htmlFor="contact-name" className="block font-medium">
           Your name
           <input id="contact-name" name="name" autoComplete="name" minLength={2} maxLength={100} required disabled={sending} className="field" />
@@ -77,7 +77,7 @@ export function ContactForm() {
       </label>
       <label htmlFor="contact-message" className="block font-medium">
         Message
-        <textarea id="contact-message" name="message" rows={6} minLength={10} maxLength={4000} required disabled={sending} className="field resize-y" />
+        <textarea id="contact-message" name="message" rows={4} minLength={10} maxLength={4000} required disabled={sending} className="field resize-y" />
       </label>
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">
@@ -85,7 +85,7 @@ export function ContactForm() {
           <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button type="submit" disabled={sending} className="button bg-white text-lg text-navy-950 hover:bg-interface-bright disabled:opacity-60">
+      <button type="submit" disabled={sending} className="button bg-ink text-lg text-white hover:bg-white hover:text-ink disabled:opacity-60">
         {sending ? "Sending…" : "Send message"}
       </button>
       {feedback && (
@@ -93,7 +93,7 @@ export function ContactForm() {
           ref={feedbackRef}
           tabIndex={-1}
           role={outcome === "error" ? "alert" : "status"}
-          className={`font-medium ${outcome === "error" ? "text-error" : "text-server-bright"}`}
+          className={`rounded-xl bg-white px-4 py-3 font-medium ${outcome === "error" ? "text-error" : "text-server-text"}`}
         >
           {feedback}
         </p>
