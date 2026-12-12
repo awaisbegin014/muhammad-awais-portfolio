@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/PixelIcon";
+
 import type { Layer } from "./traces";
 
 export type Experience = {
@@ -27,11 +29,12 @@ export const owner = {
   github: "https://github.com/awaisbegin014",
 };
 
-export const navItems = [
-  { label: "Projects", href: "/projects" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/contact" },
+export const navItems: { label: string; href: string; icon: IconName }[] = [
+  { label: "Home", href: "/", icon: "computer" },
+  { label: "Projects", href: "/projects", icon: "package" },
+  { label: "Experience", href: "/experience", icon: "branch" },
+  { label: "About", href: "/about", icon: "person" },
+  { label: "Contact", href: "/contact", icon: "mail" },
 ];
 
 export const jobs: Experience[] = [

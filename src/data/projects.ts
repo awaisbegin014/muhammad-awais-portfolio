@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
 
+import type { IconName } from "@/components/PixelIcon";
+
 import applywise from "../../public/projects/applywise.png";
 import forked from "../../public/projects/forked.png";
 import guiltyQuestion from "../../public/projects/guilty-question.png";
@@ -22,8 +24,7 @@ export type Project = {
   screenshot: Screenshot;
   moreScreens?: Screenshot[];
   trace?: Trace;
-  /** Pastel behind the screenshot, as a Tailwind class. */
-  backdrop: string;
+  icon: IconName;
   live: string;
   github: string;
 };
@@ -48,7 +49,7 @@ export const projects: Project[] = [
     tech: ["ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server", "Bootstrap"],
     screenshot: { image: applywise, alt: "ApplyWise job tracker page" },
     trace: applywiseTrace,
-    backdrop: "bg-sky",
+    icon: "clipboard",
     live: "https://applywise.runasp.net",
     github: "https://github.com/awaisbegin014/ApplyWise",
   },
@@ -71,7 +72,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Django REST Framework", "PostgreSQL", "Redis", "Docker"],
     screenshot: { image: forked, alt: "FORKED NUCES home page with an example project and its open issues" },
     trace: forkedTrace,
-    backdrop: "bg-lilac",
+    icon: "fork",
     live: "https://forked-nuces.vercel.app",
     github: "https://github.com/awaisbegin014/FORKED-NUCES",
   },
@@ -94,7 +95,7 @@ export const projects: Project[] = [
     tech: ["React", "TypeScript", "Express", "Zod", "Vitest"],
     screenshot: { image: psx, alt: "PSX Portfolio Analyzer results with total value and a table of holdings" },
     trace: psxTrace,
-    backdrop: "bg-sage",
+    icon: "chart",
     live: "https://psx-portfolio-analyzer.vercel.app",
     github: "https://github.com/awaisbegin014/psx-portfolio-analyzer",
   },
@@ -116,13 +117,11 @@ export const projects: Project[] = [
     tech: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
     screenshot: { image: guilty, alt: "Guilty by Data case briefing for the Ashworth Affair" },
     moreScreens: [{ image: guiltyQuestion, alt: "A timed data-cleaning question with four possible answers" }],
-    backdrop: "bg-butter",
+    icon: "magnifier",
     live: "https://guilty-by-data.vercel.app",
     github: "https://github.com/awaisbegin014/Guilty-by-Data",
   },
 ];
-
-export const featuredProjects = projects.slice(0, 3);
 
 export const smallerProjects = [
   {

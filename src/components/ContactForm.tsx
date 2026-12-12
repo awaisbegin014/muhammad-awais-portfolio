@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import { Bit, type Mood } from "./Bit";
 import { RequestPreview } from "./RequestPreview";
 
 type Draft = { name: string; email: string; subject: string; message: string };
@@ -77,8 +78,10 @@ export function ContactForm() {
     if (field.name in emptyDraft) setDraft((current) => ({ ...current, [field.name]: field.value }));
   }
 
+  const mood: Mood = sending ? "busy" : outcome === "success" ? "happy" : outcome === "error" ? "sad" : "idle";
+
   return (
-    <div className="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-14">
+    <div className="mt-10 grid gap-10 xl:grid-cols-[3fr_2fr] xl:gap-12">
       <form
         onSubmit={submit}
         onInput={updateDraft}
@@ -110,7 +113,7 @@ export function ContactForm() {
             <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
-        <button type="submit" disabled={sending} className="button text-lg disabled:opacity-60">
+        <button type="submit" disabled={sending} className="button disabled:opacity-60">
           {sending ? "Sending…" : "Send message"}
         </button>
         {feedback && (
@@ -118,13 +121,16 @@ export function ContactForm() {
             ref={feedbackRef}
             tabIndex={-1}
             role={outcome === "error" ? "alert" : "status"}
-            className={`font-semibold ${outcome === "error" ? "text-error" : "text-sage-text"}`}
+            className={`font-semibold ${outcome === "error" ? "text-accent" : "text-ink"}`}
           >
             {feedback}
           </p>
         )}
       </form>
-      <RequestPreview draft={draft} sending={sending} status={status} />
+      <div className="xl:self-start">
+        <Bit mood={mood} className="mx-auto -mb-1 w-28" />
+        <RequestPreview draft={draft} sending={sending} status={status} />
+      </div>
     </div>
   );
 }

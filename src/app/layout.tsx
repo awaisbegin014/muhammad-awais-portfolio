@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 
+import { Sidebar } from "@/components/Sidebar";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { siteUrl } from "@/data/portfolio";
 
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 const title = "Muhammad Awais, full-stack developer";
 const description =
@@ -23,16 +25,24 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={schibsted.variable} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body className="font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-20 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-20 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-light"
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main-content">{children}</main>
+        <div className="lg:flex">
+          <Sidebar />
+          <main id="main-content" className="min-w-0 flex-1">
+            {children}
+          </main>
+        </div>
         <SiteFooter />
       </body>
     </html>

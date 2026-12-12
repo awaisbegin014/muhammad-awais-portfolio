@@ -7,42 +7,39 @@ type Props = {
 const MAX_PREVIEW = 160;
 
 function describe({ sending, status }: Pick<Props, "sending" | "status">) {
-  if (sending) return { text: "Sending your request…", color: "bg-butter-line" };
-  if (status === null) return { text: "Waiting for you to press send", color: "bg-sky-line" };
-  if (status < 300) return { text: `${status}, delivered`, color: "bg-sage-line" };
-  return { text: `${status}, not delivered`, color: "bg-error" };
+  if (sending) return "Sending your request…";
+  if (status === null) return "Waiting for you to press send";
+  return status < 300 ? `${status}, delivered` : `${status}, not delivered`;
 }
 
 /** Shows the request the form will send, updating as the visitor types. */
 export function RequestPreview({ draft, sending, status }: Props) {
-  const state = describe({ sending, status });
   const fields = Object.entries(draft);
 
   return (
-    <div aria-hidden="true" className="self-start rounded-2xl bg-paper p-6 lg:sticky lg:top-24">
-      <p className="text-lg font-bold">What my server receives</p>
-      <p className="text-ink-muted">It writes itself as you type.</p>
-      <div className="mt-4 overflow-hidden rounded-xl border border-line bg-white p-4 font-mono text-sm leading-7">
+    <div aria-hidden="true" className="panel overflow-hidden">
+      <div className="border-b-2 border-edge px-4 py-3">
+        <p className="font-semibold">What my server receives</p>
+        <p className="text-[0.9375rem] text-soft">It writes itself as you type.</p>
+      </div>
+      <div className="bg-light p-4 font-mono text-[0.8125rem] leading-6">
         <p>
-          <span className="font-semibold text-sage-text">POST</span> /api/contact
+          <span className="font-bold text-accent">POST</span> /api/contact
         </p>
-        <p className="mt-2 text-ink-muted">{"{"}</p>
+        <p className="mt-2 text-soft">{"{"}</p>
         {fields.map(([key, value], index) => {
           const text = value.length > MAX_PREVIEW ? `${value.slice(0, MAX_PREVIEW)}…` : value;
           return (
             <p key={key} className="pl-4 [overflow-wrap:anywhere]">
-              <span className="text-lilac-text">&quot;{key}&quot;</span>:{" "}
-              <span className={value ? "rounded bg-sky px-1" : "text-ink-muted"}>{JSON.stringify(text)}</span>
+              <span className="text-soft">&quot;{key}&quot;:</span>{" "}
+              <span className={value ? "rounded bg-card px-1" : "text-soft"}>{JSON.stringify(text)}</span>
               {index < fields.length - 1 && ","}
             </p>
           );
         })}
-        <p className="text-ink-muted">{"}"}</p>
+        <p className="text-soft">{"}"}</p>
       </div>
-      <p className="mt-4 flex items-center gap-2.5 font-semibold">
-        <span className={`size-2.5 rounded-full transition-colors duration-300 ${state.color}`} />
-        {state.text}
-      </p>
+      <p className="border-t-2 border-edge px-4 py-3 font-semibold">{describe({ sending, status })}</p>
     </div>
   );
 }
