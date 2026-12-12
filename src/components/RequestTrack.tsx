@@ -26,16 +26,19 @@ export function RequestTrack({ trace }: { trace: Trace }) {
 
   return (
     <div ref={root} data-waiting={waiting} style={{ "--steps": trace.steps.length } as CSSProperties}>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <div className="mb-5 flex items-center justify-between gap-x-5">
         <p className="text-lg font-semibold">{trace.action}</p>
-        <button type="button" onClick={() => setRun((value) => value + 1)} className="button-quiet">
+        <button type="button" onClick={() => setRun((value) => value + 1)} className="button-quiet shrink-0">
           Run again
         </button>
       </div>
-      <div key={run}>
-        <div aria-hidden="true" className="relative mb-5 h-1 rounded-full bg-edge">
+      <div key={run} className="relative pl-8 xl:pl-0">
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 left-2 w-1 rounded-full bg-edge xl:relative xl:left-0 xl:mb-5 xl:h-1 xl:w-auto"
+        >
           <div className="track-line h-full rounded-full bg-soft" />
-          <span className="track-box absolute left-[calc(100%-1.25rem)] top-1/2 size-5 -translate-y-1/2 rounded border-2 border-ink bg-accent" />
+          <span className="track-box absolute size-5 rounded border-2 border-ink bg-accent" />
         </div>
         <ol className="grid gap-3 xl:grid-cols-5">
           {trace.steps.map((step, index) => (
@@ -54,7 +57,7 @@ export function RequestTrack({ trace }: { trace: Trace }) {
                 href={step.source.href}
                 target="_blank"
                 rel="noreferrer"
-                className="link mt-auto max-w-full self-start font-mono text-[0.8125rem] [overflow-wrap:anywhere]"
+                className="link mt-auto max-w-full self-start py-1.5 font-mono text-[0.8125rem] [overflow-wrap:anywhere]"
               >
                 <CodeReference label={step.source.label} />
                 <span className="sr-only">, view the code on GitHub</span>

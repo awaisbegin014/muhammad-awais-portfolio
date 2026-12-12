@@ -26,13 +26,13 @@ export default function HomePage() {
             <Link href="/projects" className="button">
               See my projects
             </Link>
-            <Link href="/contact" className="link">
+            <Link href="/contact" className="link py-2">
               Get in touch
             </Link>
           </div>
         </div>
-        <div className="panel w-60 overflow-hidden pt-5 md:w-72">
-          <Image src={portrait} alt={owner.name} preload quality={90} sizes="288px" className="h-auto w-full" />
+        <div className="panel overflow-hidden pt-5 md:w-72">
+          <Image src={portrait} alt={owner.name} preload quality={90} sizes="288px" className="mx-auto h-auto w-64 md:w-full" />
         </div>
       </div>
       <div className="mt-10">
@@ -40,11 +40,11 @@ export default function HomePage() {
       </div>
 
       <section aria-labelledby="projects-heading" className="mt-14">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex items-center justify-between gap-x-4 sm:justify-start">
           <h2 id="projects-heading" className="section-title">
             Latest builds
           </h2>
-          <Link href="/projects" className="button-quiet">
+          <Link href="/projects" className="button-quiet shrink-0">
             All projects
           </Link>
         </div>
@@ -56,11 +56,11 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="work-heading" className="mt-14">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex items-center justify-between gap-x-4 sm:justify-start">
           <h2 id="work-heading" className="section-title">
             Where I&apos;ve worked
           </h2>
-          <Link href="/experience" className="button-quiet">
+          <Link href="/experience" className="button-quiet shrink-0">
             Full history
           </Link>
         </div>
