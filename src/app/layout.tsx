@@ -1,39 +1,29 @@
 import type { Metadata } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+
+import { siteUrl } from "@/data/portfolio";
 
 import "./globals.css";
-import "./refinements.css";
+
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
+
+const title = "Muhammad Awais, full-stack developer";
+const description =
+  "Full-stack developer in Karachi. Follow real requests through my projects, from the interface to the database, with links to the code.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://muhammad-awais-portfolio.vercel.app"),
-  title: "Muhammad Awais | Full-stack developer",
-  icons: { icon: "data:," },
-  description:
-    "Portfolio of Muhammad Awais, a full-stack developer and final-year Computer Science student experienced in client websites, internal business systems, multi-tenant applications, and AI-powered features.",
-  openGraph: {
-    title: "Muhammad Awais | Full-stack developer",
-    description:
-      "Full-stack developer building client websites, internal business systems, multi-tenant applications, and AI-powered features.",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/profile.jpg",
-        width: 400,
-        height: 400,
-        alt: "Muhammad Awais",
-      },
-    ],
-  },
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={schibsted.variable}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
