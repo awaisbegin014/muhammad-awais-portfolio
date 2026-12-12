@@ -2,34 +2,18 @@
 
 import { useEffect, useState } from "react";
 
-type Timing = { connection: number; server: number; browser: number };
-
-/** Reads how long this page really took to load in the visitor's browser. */
-function readTiming(): Timing | null {
-  const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-  if (!entry || entry.loadEventEnd <= 0 || entry.responseStart <= 0) return null;
-  const timing = {
-    connection: entry.requestStart - entry.startTime,
-    server: entry.responseStart - entry.requestStart,
-    browser: entry.loadEventEnd - entry.responseStart,
-  };
-  return Object.values(timing).every((value) => value >= 0) ? timing : null;
-}
-
-const segments = [
-  { key: "connection", label: "Connection", color: "bg-mist" },
-  { key: "server", label: "Server", color: "bg-server-bright" },
-  { key: "browser", label: "Interface", color: "bg-interface-bright" },
-] as const;
-
+/** Shows how long this page really took to load in the visitor's browser. */
 export function PageLoad() {
-  const [timing, setTiming] = useState<Timing | null>(null);
+  const [milliseconds, setMilliseconds] = useState<number | null>(null);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     // loadEventEnd is only filled in after the load event has finished.
     const measure = () => {
-      timer = setTimeout(() => setTiming(readTiming()), 0);
+      timer = setTimeout(() => {
+        const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+        if (entry?.loadEventEnd > 0) setMilliseconds(Math.round(entry.loadEventEnd));
+      }, 0);
     };
     if (document.readyState === "complete") measure();
     else window.addEventListener("load", measure, { once: true });
@@ -39,34 +23,5 @@ export function PageLoad() {
     };
   }, []);
 
-  const total = timing ? timing.connection + timing.server + timing.browser : 0;
-
-  return (
-    <div className="min-h-44 sm:min-h-28">
-      <p className="text-lg font-semibold">
-        {timing
-          ? `This page took ${Math.round(total)} milliseconds to reach you.`
-          : "This page made a request to reach you."}
-      </p>
-      <div aria-hidden="true" className="mt-4 flex h-3 gap-0.5 overflow-hidden rounded-sm bg-navy-800">
-        {timing &&
-          segments.map((segment) => (
-            <span
-              key={segment.key}
-              className={`min-w-1 ${segment.color}`}
-              style={{ flexGrow: timing[segment.key], flexBasis: 0 }}
-            />
-          ))}
-      </div>
-      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-        {timing &&
-          segments.map((segment) => (
-            <span key={segment.key} className="flex items-center gap-2 tabular-nums">
-              <span aria-hidden="true" className={`size-2.5 rounded-sm ${segment.color}`} />
-              {segment.label} {Math.round(timing[segment.key])} ms
-            </span>
-          ))}
-      </div>
-    </div>
-  );
+  return <p>{milliseconds ? `This page reached you in ${milliseconds} ms.` : "Thanks for stopping by."}</p>;
 }

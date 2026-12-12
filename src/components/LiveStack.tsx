@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "
 
 import { questions, topics, type Topic } from "@/data/answers";
 import type { Layer } from "@/data/traces";
-import { prefersReducedMotion } from "@/hooks/useScrollFrame";
+import { prefersReducedMotion, useScrollFrame } from "@/hooks/useScrollFrame";
 
 const HOP = 480;
 
@@ -29,6 +29,7 @@ async function request(topic: Topic): Promise<Reply> {
  * request, and the light shows which layer is handling it.
  */
 export function LiveStack({ onLayerChange }: { onLayerChange: (layer: Layer | null) => void }) {
+  const stage = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   const [layer, setLayer] = useState<Layer | null>(null);
@@ -74,6 +75,13 @@ export function LiveStack({ onLayerChange }: { onLayerChange: (layer: Layer | nu
     return () => clearTimeout(timer);
   }, []);
 
+  // Pull the layers apart as the hero scrolls away.
+  useScrollFrame(() => {
+    if (!stage.current || prefersReducedMotion()) return;
+    const spread = Math.min(window.scrollY / 500, 1);
+    stage.current.style.setProperty("--spread", spread.toFixed(3));
+  });
+
   function tilt(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse" || !scene.current || prefersReducedMotion()) return;
     const box = event.currentTarget.getBoundingClientRect();
@@ -91,26 +99,26 @@ export function LiveStack({ onLayerChange }: { onLayerChange: (layer: Layer | nu
   const status = reply && "answer" in reply ? `200 in ${reply.milliseconds} ms` : null;
 
   return (
-    <div className="stack-stage" onPointerMove={tilt} onPointerLeave={settle}>
+    <div ref={stage} className="stack-stage" onPointerMove={tilt} onPointerLeave={settle}>
       <div ref={scene} className="stack-scene" data-layer={layer ?? "interface"}>
         <div className="stack-panel stack-data" data-active={layer === "data"}>
-          <p className="font-semibold text-data-bright">Data</p>
-          <p className="truncate font-mono text-sm text-mist">
+          <p className="font-bold">Data</p>
+          <p className="truncate font-mono text-sm">
             {readRecord && topic ? `read answers.${topic}` : "data/answers.ts"}
           </p>
         </div>
 
         <div className="stack-panel stack-server" data-active={layer === "server"}>
-          <p className="font-semibold text-server-bright">Server</p>
-          <p className="truncate font-mono text-sm text-mist">
+          <p className="font-bold">Server</p>
+          <p className="truncate font-mono text-sm">
             {topic ? `GET /api/ask?topic=${topic}` : "Waiting for a request"}
           </p>
         </div>
 
         <div className="stack-panel stack-interface" data-active={layer === "interface"}>
-          <p className="font-semibold text-interface-bright">Interface</p>
-          <p className="mt-3 text-xl font-semibold text-white">Ask me something</p>
-          <div className="mt-3 grid gap-2">
+          <p className="font-bold text-interface">Interface</p>
+          <p className="mt-1 text-xl font-semibold">Ask me something</p>
+          <div className="mt-2.5 grid gap-1.5">
             {topics.map((item) => (
               <button
                 key={item}
@@ -126,11 +134,11 @@ export function LiveStack({ onLayerChange }: { onLayerChange: (layer: Layer | nu
               </button>
             ))}
           </div>
-          <div className="mt-4 min-h-32" aria-live={asked ? "polite" : "off"}>
+          <div className="mt-3 min-h-28" aria-live={asked ? "polite" : "off"}>
             {reply && (
               <div className="answer">
-                <p className="text-white">{"answer" in reply ? reply.answer : reply.error}</p>
-                {status && <p className="mt-2 font-mono text-sm text-server-bright">{status}</p>}
+                <p>{"answer" in reply ? reply.answer : reply.error}</p>
+                {status && <p className="mt-1 font-mono text-sm text-server-text">{status}</p>}
               </div>
             )}
           </div>

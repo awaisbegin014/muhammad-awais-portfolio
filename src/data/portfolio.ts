@@ -65,7 +65,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Django REST Framework", "PostgreSQL", "Redis", "Docker"],
     screenshot: forkedScreenshot,
     screenshotAlt: "FORKED NUCES home page with an example project and its open issues",
-    color: "#2a1670",
+    color: "#e6dfff",
     trace: forkedTrace,
     live: "https://forked-nuces.vercel.app",
     github: "https://github.com/awaisbegin014/FORKED-NUCES",
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     tech: ["ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server", "Bootstrap"],
     screenshot: applywiseScreenshot,
     screenshotAlt: "ApplyWise job tracker page",
-    color: "#2563eb",
+    color: "#d9e6ff",
     trace: applywiseTrace,
     live: "https://applywise.runasp.net",
     github: "https://github.com/awaisbegin014/ApplyWise",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     tech: ["React", "TypeScript", "Supabase", "Vercel Functions"],
     screenshot: guiltyScreenshot,
     screenshotAlt: "Guilty by Data leaderboard showing team scores for three rounds",
-    color: "#4a7c9f",
+    color: "#d5e6f0",
     trace: guiltyTrace,
     live: "https://guilty-by-data.vercel.app",
     github: "https://github.com/awaisbegin014/Guilty-by-Data",
@@ -101,9 +101,9 @@ export const projects: Project[] = [
 ];
 
 export const otherProject = {
-  name: "Investment Recommendation System",
+  name: "investment recommendation system",
   summary:
-    "Suggests stocks and funds by combining collaborative filtering, content-based filtering and each person's risk profile. Built with Python, scikit-learn and Streamlit.",
+    "that suggests stocks and funds by combining collaborative filtering, content-based filtering and each person's risk profile, using Python, scikit-learn and Streamlit.",
   github: "https://github.com/awaisbegin014/Investment-Recommendation-System",
 };
 
@@ -186,12 +186,15 @@ export const skillGroups: SkillGroup[] = [
 
 export const education = [
   {
-    title: "BS Computer Science",
-    place: "FAST-NUCES, Karachi",
-    detail: "2023 to 2027 (expected), CGPA 3.12 of 4.00",
+    title: "FAST-NUCES, Karachi",
+    place: "BS Computer Science, CGPA 3.12 of 4.00",
+    detail: "2023 to 2027 (expected)",
   },
-  { title: "Intermediate", place: "Cadet College Petaro", detail: "2020 to 2022, 90%" },
-  { title: "Matriculation", place: "Cadet College Petaro", detail: "2018 to 2020, 84%" },
+  {
+    title: "Cadet College Petaro",
+    place: "Intermediate, 90%",
+    detail: "Matriculation, 84%",
+  },
 ];
 
 export const awards = [
