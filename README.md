@@ -1,6 +1,6 @@
 # Muhammad Awais, portfolio
 
-The source for [muhammad-awais-dev.vercel.app](https://muhammad-awais-dev.vercel.app).
+The source for [awaisshaikh.com](https://www.awaisshaikh.com).
 
 Each project page follows one real action from the interface through the server to the data, with links to the lines of code that do the work.
 
