@@ -20,10 +20,10 @@ export default function HomePage() {
         <div>
           <h1 className="page-title">Hey, I&apos;m Awais.</h1>
           <p className="lead mt-4 max-w-[42ch] [&_strong]:font-semibold [&_strong]:text-accent">
-            I&apos;m a software developer studying Computer Science at{" "}
-            <span className="whitespace-nowrap">FAST-NUCES</span>. I build web apps end to end: the{" "}
-            <strong>page</strong> you click, the <strong>API</strong> that answers, the <strong>database</strong> that
-            remembers, and <strong>AI</strong> where it&apos;s useful.
+            I&apos;m a <strong>software developer</strong> in my final year of Computer Science at{" "}
+            <span className="whitespace-nowrap">FAST-NUCES</span>. I spend my days building software and{" "}
+            <strong>AI</strong> projects, and my curious hours on <strong>research</strong>. This is my corner of the web,
+            where I keep what I&apos;ve made and what I&apos;m figuring out next.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/projects" className="button">
