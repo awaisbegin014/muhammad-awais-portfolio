@@ -34,7 +34,8 @@ function source(repository: Repository, path: string, start: number, end: number
   const file = path.slice(path.lastIndexOf("/") + 1).replace(/^\d+_/, "");
   return {
     label: `${file}:${start}`,
-    href: `https://github.com/awaisbegin014/${repository.name}/blob/${repository.commit}/${path}#L${start}-L${end}`,
+    // Folder names such as [requestId] have to be encoded, or GitHub answers with a 404.
+    href: `https://github.com/awaisbegin014/${repository.name}/blob/${repository.commit}/${encodeURI(path)}#L${start}-L${end}`,
   };
 }
 
