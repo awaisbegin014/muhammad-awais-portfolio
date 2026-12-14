@@ -5,8 +5,9 @@
 /*
  * Theme: the build pipeline.
  *
- * One color family (paper to ink) and one accent. The accent marks links, the
- * current page and whatever is active. Nothing else gets a color of its own.
+ * One color family (paper to ink) and one accent. The accent marks links, key
+ * words and whatever is active. Visitors can choose the accent, so errors use
+ * `alert`, which stays red. Nothing else gets a color of its own.
  * Every box uses the same border, corner and fill: see `panel`.
  * Dark mode uses the same names with other values, so components need no changes.
  */
@@ -22,13 +23,23 @@
   --color-deep: #a5c1be;
   --color-soft: #4a656c;
   --color-ink: #1d3a42;
-  --color-accent: #a5493d;
+  --color-accent: var(--accent-brick);
+  --color-alert: var(--accent-brick);
   --color-control: #7f9a9b;
 
   --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  /* The accents a visitor can choose. All are readable as text on paper, light and card. */
+  :root {
+    --accent-brick: #a5493d;
+    --accent-ochre: #80590f;
+    --accent-green: #39694a;
+    --accent-blue: #2f629c;
+    --accent-plum: #7d4b86;
+  }
+
   html[data-theme="dark"] {
     color-scheme: dark;
 
@@ -39,7 +50,28 @@
     --color-deep: #5f8587;
     --color-soft: #aac1c1;
     --color-ink: #e4eeec;
-    --color-accent: #eda08f;
+
+    --accent-brick: #eda08f;
+    --accent-ochre: #e2c27e;
+    --accent-green: #9ccfa6;
+    --accent-blue: #9cc5ec;
+    --accent-plum: #d8b2e2;
+  }
+
+  html[data-accent="ochre"] {
+    --color-accent: var(--accent-ochre);
+  }
+
+  html[data-accent="green"] {
+    --color-accent: var(--accent-green);
+  }
+
+  html[data-accent="blue"] {
+    --color-accent: var(--accent-blue);
+  }
+
+  html[data-accent="plum"] {
+    --color-accent: var(--accent-plum);
   }
 
   html {

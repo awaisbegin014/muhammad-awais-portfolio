@@ -118,7 +118,7 @@ export function ContactForm() {
             ref={feedbackRef}
             tabIndex={-1}
             role={outcome === "error" ? "alert" : "status"}
-            className={`font-semibold ${outcome === "error" ? "text-accent" : "text-ink"}`}
+            className={`font-semibold ${outcome === "error" ? "text-alert" : "text-ink"}`}
           >
             {feedback}
           </p>

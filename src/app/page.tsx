@@ -19,7 +19,7 @@ export default function HomePage() {
       <div className="grid items-center gap-x-12 gap-y-8 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="page-title">Hey, I&apos;m Awais.</h1>
-          <p className="lead mt-4 max-w-[42ch] [&_strong]:font-semibold [&_strong]:text-ink">
+          <p className="lead mt-4 max-w-[42ch] [&_strong]:font-semibold [&_strong]:text-accent">
             I&apos;m a software developer studying Computer Science at{" "}
             <span className="whitespace-nowrap">FAST-NUCES</span>. I build web apps end to end: the{" "}
             <strong>page</strong> you click, the <strong>API</strong> that answers, the <strong>database</strong> that

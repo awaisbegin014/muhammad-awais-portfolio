@@ -11,7 +11,7 @@ function describe({ sending, status }: Pick<Props, "sending" | "status">): { tex
   if (status === null) return { text: "Waiting for you to press send", dot: "bg-deep" };
   return status < 300
     ? { text: `${status}, delivered`, dot: "bg-ink" }
-    : { text: `${status}, not delivered`, dot: "bg-accent" };
+    : { text: `${status}, not delivered`, dot: "bg-alert" };
 }
 
 /** Shows the request the form will send, updating as the visitor types. Phones skip it: it would sit out of view. */
