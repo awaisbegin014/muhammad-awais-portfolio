@@ -69,6 +69,7 @@ src/
     Bit.tsx                The logo
     PixelIcon.tsx          The icon set
     Sidebar.tsx            The frame around every page
+    JobLog.tsx             Jobs on the home page as Git output, one square per month
     GitGraph.tsx           Experience drawn as a Git history
     RequestTrack.tsx       The steps of one request through a project
     RequestPreview.tsx     Live preview of the contact request

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { JobLog } from "@/components/JobLog";
 import { PageTransition } from "@/components/PageTransition";
 import { Pipeline } from "@/components/Pipeline";
 import { ProjectCard } from "@/components/ProjectCard";
-import { jobs, owner } from "@/data/portfolio";
+import { jobs, monthsIn, owner } from "@/data/portfolio";
 import { projects } from "@/data/projects";
 
 import portrait from "../../public/portrait.webp";
@@ -66,17 +67,9 @@ export default function HomePage() {
             Full history
           </Link>
         </div>
-        <dl className="mt-5 max-w-[46rem] divide-y-2 divide-edge border-y-2 border-edge">
-          {jobs.map((job) => (
-            <div key={job.organization} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-[11rem_1fr]">
-              <dt className="text-soft">{job.date}</dt>
-              <dd>
-                <span className="font-semibold">{job.organization}</span>, {job.role.toLowerCase()}.{" "}
-                {job.highlights[0]}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-5">
+          <JobLog jobs={jobs.map((job) => ({ ...job, months: monthsIn(job) }))} />
+        </div>
       </section>
     </PageTransition>
   );

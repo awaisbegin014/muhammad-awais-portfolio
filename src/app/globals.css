@@ -264,6 +264,47 @@
   }
 }
 
+/* Jobs on the home page: the command types itself, then each entry is printed. */
+
+.log-command {
+  display: inline-block;
+  overflow: hidden;
+  width: calc(var(--length) * 1ch);
+  white-space: nowrap;
+  animation: type 900ms steps(var(--length)) backwards;
+}
+
+.log-entry {
+  --delay: calc(900ms + var(--order) * 260ms);
+  animation: fade 400ms var(--delay) backwards;
+}
+
+.log-line {
+  transform-origin: 0 0;
+  animation: draw-down 400ms calc(var(--delay) + 150ms) ease-out backwards;
+}
+
+.log-month {
+  animation: pop 320ms calc(var(--delay) + 250ms + var(--month) * 70ms) var(--ease-out-strong) backwards;
+}
+
+[data-waiting="true"] :is(.log-command, .log-entry, .log-line, .log-month) {
+  animation-play-state: paused;
+}
+
+@keyframes type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
 /*
  * Project walkthrough: each stage switches on as the request reaches it. The
  * request runs down beside the stages, or across above them when they fit in a row.
