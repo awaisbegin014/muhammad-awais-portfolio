@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { GitGraph } from "@/components/GitGraph";
+import { GitHubActivity } from "@/components/GitHubActivity";
 import { PageHeading } from "@/components/PageHeading";
 import { PageTransition } from "@/components/PageTransition";
 import { jobs } from "@/data/portfolio";
@@ -33,6 +34,7 @@ export default function ExperiencePage() {
           }
         />
       </div>
+      <GitHubActivity />
     </PageTransition>
   );
 }

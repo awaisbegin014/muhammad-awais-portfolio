@@ -23,6 +23,8 @@ export type Project = {
   tech: string[];
   screenshot: Screenshot;
   moreScreens?: Screenshot[];
+  /** A silent clip in public/projects, about ten seconds long and 1280 by 720. It replaces the first screenshot. */
+  demo?: { src: string; label: string };
   trace?: Trace;
   icon: IconName;
   /** Shown on the home page, in the order below. Two fit best. */
@@ -98,6 +100,7 @@ export const projects: Project[] = [
     },
     tech: ["React", "TypeScript", "Express", "Zod", "Vitest"],
     screenshot: { image: psx, alt: "PSX Portfolio Analyzer results with total value and a table of holdings" },
+    demo: { src: "/projects/psx-demo.mp4", label: "Uploading a CSV of trades and getting the holdings and profit back" },
     trace: psxTrace,
     icon: "chart",
     live: "https://psx-portfolio-analyzer.vercel.app",

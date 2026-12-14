@@ -29,6 +29,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run lint` | Runs ESLint |
 | `npm run test:contact` | Tests the contact API without sending email |
 | `npm run build` | Creates a production build |
+| `npm run resume` | Prints `resume/resume.html` to `public/resume.pdf` |
 
 ## Theme: the build pipeline
 
@@ -55,7 +56,7 @@ On phones, anything that runs left to right on a computer runs top to bottom ins
 | `/` | Introduction, the four stages, two featured projects and jobs at a glance |
 | `/projects` | Every project |
 | `/projects/[slug]` | The problem, what I built, one decision and a request followed through the code |
-| `/experience` | Jobs drawn as a Git history |
+| `/experience` | Jobs drawn as a Git history, and my public GitHub commits |
 | `/about` | Background, skills, education, community and awards |
 | `/contact` | Contact form with a live preview of the request it sends |
 
@@ -72,6 +73,8 @@ src/
     ThemeToggle.tsx        Light and dark switch. The choice is saved in the browser
     FeaturedProject.tsx    Projects on the home page, with a screenshot
     JobLog.tsx             Jobs on the home page as Git output, one square per month
+    GitHubActivity.tsx     Real public commits, one square a day, refreshed daily
+    DemoClip.tsx           Short clip of a project in use
     GitGraph.tsx           Experience drawn as a Git history
     RequestTrack.tsx       The steps of one request through a project
     RequestPreview.tsx     Live preview of the contact request
@@ -86,7 +89,11 @@ public/
 
 ## Editing content
 
-All content lives in `src/data`. Adding an entry to `projects.ts` creates its page. Set `featured` on a project to show it on the home page.
+All content lives in `src/data`. Adding an entry to `projects.ts` creates its page. Set `featured` on a project to show it on the home page, and `demo` to show a clip on its page.
+
+The resume is `resume/resume.html`. Edit it, then run `npm run resume`. Keep it to one page.
+
+The commit squares come from the public GitHub search API. Setting `GITHUB_TOKEN` is optional and only raises its request limit.
 
 Walkthroughs in `traces.ts` should only link to code I wrote. The links are pinned to a commit in each repository, so later changes there don't shift the line numbers. To point at newer code, update the commit hash and check the line ranges.
 

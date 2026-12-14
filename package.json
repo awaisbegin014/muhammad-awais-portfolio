@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:contact": "node --test tests/contact-api.mjs"
+    "test:contact": "node --test tests/contact-api.mjs",
+    "resume": "node resume/build.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",
