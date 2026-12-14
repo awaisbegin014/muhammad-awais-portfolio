@@ -305,36 +305,6 @@
   }
 }
 
-/*
- * Project walkthrough: each stage switches on as the request reaches it. The
- * request runs down beside the stages, or across above them when they fit in a row.
- */
-
-.track-line {
-  transform-origin: 0 0;
-  animation: draw-down calc(var(--steps) * 420ms) linear backwards;
-}
-
-.track-box {
-  top: calc(100% - 1.25rem);
-  left: 50%;
-  translate: -50% 0;
-  animation: travel-down calc(var(--steps) * 420ms) linear backwards;
-}
-
-@media (width >= 80rem) {
-  .track-line {
-    animation-name: draw;
-  }
-
-  .track-box {
-    top: 50%;
-    left: calc(100% - 1.25rem);
-    translate: 0 -50%;
-    animation-name: travel;
-  }
-}
-
 @keyframes draw {
   from {
     transform: scaleX(0);
@@ -347,20 +317,10 @@
   }
 }
 
-@keyframes travel {
-  from {
-    left: 0;
-  }
-}
-
-@keyframes travel-down {
-  from {
-    top: 0;
-  }
-}
+/* Project walkthrough: the steps switch on one after another. */
 
 .track-step {
-  animation: switch-on 500ms calc(var(--order) * 420ms) var(--ease-out-strong) backwards;
+  animation: switch-on 500ms calc(var(--order) * 220ms) var(--ease-out-strong) backwards;
 }
 
 @keyframes switch-on {
@@ -372,7 +332,7 @@
   }
 }
 
-[data-waiting="true"] :is(.track-line, .track-box, .track-step) {
+[data-waiting="true"] .track-step {
   animation-play-state: paused;
 }
 
