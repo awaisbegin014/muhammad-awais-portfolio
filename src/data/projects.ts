@@ -25,13 +25,37 @@ export type Project = {
   moreScreens?: Screenshot[];
   trace?: Trace;
   icon: IconName;
-  /** Shown on the home page. Two fit best. */
+  /** Shown on the home page, in the order below. Two fit best. */
   featured?: boolean;
   live: string;
   github: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "forked-nuces",
+    name: "FORKED NUCES",
+    summary: "Helps FAST-NUCES students find people to finish their projects with.",
+    team: "Team of three",
+    problem:
+      "Student projects often stop when the semester ends. There was no simple way to show unfinished work and find someone who wanted to help with it.",
+    built: [
+      "Collaboration requests, where students apply to an issue or owners invite them.",
+      "Notifications, an activity leaderboard and project discovery.",
+      "Account security, content reporting and moderation tools, and the deployment setup.",
+    ],
+    decision: {
+      title: "Lock first, then decide",
+      text: "An owner can accept a request at the same moment a student withdraws it. I lock the issue and the request before reading them, always in the same order. The second action then sees the first one's result instead of overwriting it.",
+    },
+    tech: ["Next.js", "Django REST Framework", "PostgreSQL", "Redis", "Docker"],
+    screenshot: { image: forked, alt: "FORKED NUCES home page with an example project and its open issues" },
+    trace: forkedTrace,
+    icon: "fork",
+    featured: true,
+    live: "https://forked-nuces.vercel.app",
+    github: "https://github.com/awaisbegin014/FORKED-NUCES",
+  },
   {
     slug: "applywise",
     name: "ApplyWise",
@@ -57,29 +81,6 @@ export const projects: Project[] = [
     github: "https://github.com/awaisbegin014/ApplyWise",
   },
   {
-    slug: "forked-nuces",
-    name: "FORKED NUCES",
-    summary: "Helps FAST-NUCES students find people to finish their projects with.",
-    team: "Team of three",
-    problem:
-      "Student projects often stop when the semester ends. There was no simple way to show unfinished work and find someone who wanted to help with it.",
-    built: [
-      "Collaboration requests, where students apply to an issue or owners invite them.",
-      "Notifications, an activity leaderboard and project discovery.",
-      "Account security, content reporting and moderation tools, and the deployment setup.",
-    ],
-    decision: {
-      title: "Lock first, then decide",
-      text: "An owner can accept a request at the same moment a student withdraws it. I lock the issue and the request before reading them, always in the same order. The second action then sees the first one's result instead of overwriting it.",
-    },
-    tech: ["Next.js", "Django REST Framework", "PostgreSQL", "Redis", "Docker"],
-    screenshot: { image: forked, alt: "FORKED NUCES home page with an example project and its open issues" },
-    trace: forkedTrace,
-    icon: "fork",
-    live: "https://forked-nuces.vercel.app",
-    github: "https://github.com/awaisbegin014/FORKED-NUCES",
-  },
-  {
     slug: "psx-portfolio-analyzer",
     name: "PSX Portfolio Analyzer",
     summary: "Turns a list of Pakistan Stock Exchange trades into clear holdings and profit.",
@@ -99,7 +100,6 @@ export const projects: Project[] = [
     screenshot: { image: psx, alt: "PSX Portfolio Analyzer results with total value and a table of holdings" },
     trace: psxTrace,
     icon: "chart",
-    featured: true,
     live: "https://psx-portfolio-analyzer.vercel.app",
     github: "https://github.com/awaisbegin014/psx-portfolio-analyzer",
   },
