@@ -28,9 +28,7 @@ export function Sidebar() {
         <Link href="/" transitionTypes={["nav-back"]} className="block whitespace-nowrap rounded-lg py-1 font-display text-xl font-bold leading-tight sm:max-md:text-lg lg:text-2xl">
           {owner.name}
         </Link>
-        <p className="mt-5 hidden border-y-2 border-edge py-4 text-soft lg:block">
-          Software developer in Karachi. This is where I build, test and ship things.
-        </p>
+        <div className="mt-5 hidden border-t-2 border-edge lg:block" />
       </div>
       <nav
         aria-label="Main"
