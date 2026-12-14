@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { navItems, owner } from "@/data/portfolio";
 
+import { AccentPicker } from "./AccentPicker";
 import { PixelIcon } from "./PixelIcon";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -27,9 +28,7 @@ export function Sidebar() {
         <Link href="/" transitionTypes={["nav-back"]} className="block whitespace-nowrap rounded-lg py-1 font-display text-xl font-bold leading-tight sm:max-md:text-lg lg:text-2xl">
           {owner.name}
         </Link>
-        <p className="mt-5 hidden border-y-2 border-edge py-4 text-soft lg:block">
-          Software developer in Karachi. This is where I build, test and ship things.
-        </p>
+        <div className="mt-5 hidden border-t-2 border-edge lg:block" />
       </div>
       <nav
         aria-label="Main"
@@ -60,7 +59,10 @@ export function Sidebar() {
           })}
         </ul>
       </nav>
-      <ThemeToggle className="lg:mx-2 lg:mt-auto" />
+      <div className="flex items-center lg:mx-2 lg:mt-auto">
+        <ThemeToggle className="lg:flex-1" />
+        <AccentPicker />
+      </div>
       <ul className="hidden flex-wrap gap-x-4 gap-y-1 px-4 pb-5 pt-3 text-soft lg:flex">
         {elsewhere.map((link) => (
           <li key={link.label}>
