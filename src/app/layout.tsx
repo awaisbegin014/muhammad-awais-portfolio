@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/
 
 import { Sidebar } from "@/components/Sidebar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { themeScript } from "@/data/theme";
 import { siteUrl } from "@/data/portfolio";
 
 import "./globals.css";
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Lets the menu on phones sit clear of the home indicator, and tints the browser bar.
-export const viewport: Viewport = { viewportFit: "cover", themeColor: "#eef4f2" };
+// Lets the menu on phones sit clear of the home indicator.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -32,7 +33,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
       data-scroll-behavior="smooth"
+      data-theme="light"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">
         <a
           href="#main-content"

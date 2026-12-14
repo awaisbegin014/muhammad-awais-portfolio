@@ -36,7 +36,7 @@ The site is built around one idea: code is written, built, tested and shipped. K
 
 Keep to these rules when changing anything:
 
-1. **One color family and one accent.** Use the tokens in `globals.css`. The accent marks links, the current page and whatever is active.
+1. **One color family and one accent.** Use the tokens in `globals.css`. The accent marks links, the current page and whatever is active. Dark mode gives the same tokens softer, deeper values, so never write a color straight into a component.
 2. **One box.** Every card and frame uses the `panel` utility: same border, corner and fill.
 3. **One job per page.** The home page is a preview: two featured projects and the jobs at a glance. Details belong on their own pages, so nothing is repeated in full.
 4. **One frame.** Every page has the same menu and opens with `PageHeading`. The menu is a sidebar on computers, a top bar on tablets and a bottom bar on phones.
@@ -69,6 +69,7 @@ src/
     Pipeline.tsx           The four stages on the home page
     PixelIcon.tsx          The icon set
     Sidebar.tsx            The frame around every page
+    ThemeToggle.tsx        Light and dark switch. The choice is saved in the browser
     FeaturedProject.tsx    Projects on the home page, with a screenshot
     JobLog.tsx             Jobs on the home page as Git output, one square per month
     GitGraph.tsx           Experience drawn as a Git history

@@ -18,7 +18,7 @@ export function FeaturedProject({ project }: { project: Project }) {
         alt={project.screenshot.alt}
         quality={90}
         sizes="(min-width: 1024px) 460px, (min-width: 640px) 50vw, 100vw"
-        className="aspect-[16/9] w-full border-b-2 border-edge object-cover object-top"
+        className="aspect-[16/9] w-full border-b-2 border-edge object-cover object-top dark:brightness-90"
       />
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <h3 className="flex items-center gap-3 text-xl">
