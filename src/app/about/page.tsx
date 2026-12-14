@@ -19,11 +19,11 @@ export default function AboutPage() {
   return (
     <PageTransition>
       <PageHeading icon="person" title="About me">
-        I&apos;m {owner.name}, a full-stack developer at Yellow Solutions in Karachi.
+        I&apos;m {owner.name}, a software developer from <span className="whitespace-nowrap">FAST-NUCES</span> in Karachi.
       </PageHeading>
       <p className="mt-4 max-w-[60ch]">
         I work full-time while finishing my Computer Science degree, and I lead Git and GitHub workshops on campus. I
-        build client websites, internal business systems and apps that several companies share.
+        build client websites, internal business systems and AI features such as chatbots and résumé analysis.
       </p>
 
       <section aria-labelledby="skills-heading" className="mt-14">

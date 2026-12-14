@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { FeaturedProject } from "@/components/FeaturedProject";
+import { JobLog } from "@/components/JobLog";
 import { PageTransition } from "@/components/PageTransition";
 import { Pipeline } from "@/components/Pipeline";
-import { ProjectCard } from "@/components/ProjectCard";
-import { jobs, owner } from "@/data/portfolio";
-import { projects } from "@/data/projects";
+import { jobs, monthsIn, owner } from "@/data/portfolio";
+import { projects, smallerProjects } from "@/data/projects";
 
 import portrait from "../../public/portrait.webp";
 
@@ -19,8 +20,10 @@ export default function HomePage() {
         <div>
           <h1 className="page-title">Hey, I&apos;m Awais.</h1>
           <p className="lead mt-4 max-w-[40ch]">
-            I&apos;m a full-stack developer at Yellow Solutions in Karachi. I take products from the first line of code
-            to something people use.
+            I&apos;m a software developer studying Computer Science at{" "}
+            <span className="whitespace-nowrap">FAST-NUCES</span>. When someone says{" "}
+            <span className="font-semibold text-ink">&ldquo;there must be an easier way,&rdquo;</span> I like to build it,
+            from the web app to the AI behind it.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/projects" className="button">
@@ -42,16 +45,19 @@ export default function HomePage() {
       <section aria-labelledby="projects-heading" className="mt-14">
         <div className="flex items-center justify-between gap-x-4 sm:justify-start">
           <h2 id="projects-heading" className="section-title">
-            Latest builds
+            Selected projects
           </h2>
           <Link href="/projects" className="button-quiet shrink-0">
-            All projects
+            See all {projects.length + smallerProjects.length}
+            <span className="sr-only"> projects</span>
           </Link>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} number={index + 1} />
-          ))}
+          {projects
+            .filter((project) => project.featured)
+            .map((project) => (
+              <FeaturedProject key={project.slug} project={project} />
+            ))}
         </div>
       </section>
 
@@ -64,17 +70,9 @@ export default function HomePage() {
             Full history
           </Link>
         </div>
-        <dl className="mt-5 max-w-[46rem] divide-y-2 divide-edge border-y-2 border-edge">
-          {jobs.map((job) => (
-            <div key={job.organization} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-[11rem_1fr]">
-              <dt className="text-soft">{job.date}</dt>
-              <dd>
-                <span className="font-semibold">{job.organization}</span>, {job.role.toLowerCase()}.{" "}
-                {job.highlights[0]}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-5">
+          <JobLog jobs={jobs.map((job) => ({ ...job, months: monthsIn(job) }))} />
+        </div>
       </section>
     </PageTransition>
   );

@@ -1,5 +1,3 @@
-import { Bit, type Mood } from "./Bit";
-
 type Props = {
   draft: Record<string, string>;
   sending: boolean;
@@ -8,12 +6,12 @@ type Props = {
 
 const MAX_PREVIEW = 160;
 
-function describe({ sending, status }: Pick<Props, "sending" | "status">): { text: string; mood: Mood } {
-  if (sending) return { text: "Sending your request…", mood: "busy" };
-  if (status === null) return { text: "Waiting for you to press send", mood: "idle" };
+function describe({ sending, status }: Pick<Props, "sending" | "status">): { text: string; dot: string } {
+  if (sending) return { text: "Sending your request…", dot: "bg-deep" };
+  if (status === null) return { text: "Waiting for you to press send", dot: "bg-deep" };
   return status < 300
-    ? { text: `${status}, delivered`, mood: "happy" }
-    : { text: `${status}, not delivered`, mood: "sad" };
+    ? { text: `${status}, delivered`, dot: "bg-ink" }
+    : { text: `${status}, not delivered`, dot: "bg-accent" };
 }
 
 /** Shows the request the form will send, updating as the visitor types. Phones skip it: it would sit out of view. */
@@ -45,7 +43,7 @@ export function RequestPreview({ draft, sending, status }: Props) {
         <p className="text-soft">{"}"}</p>
       </div>
       <p className="flex items-center gap-3 border-t-2 border-edge px-4 py-3 font-semibold">
-        <Bit mood={state.mood} className="size-7" />
+        <span className={`size-3 rounded-full ${state.dot}`} />
         {state.text}
       </p>
     </div>

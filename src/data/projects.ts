@@ -25,34 +25,13 @@ export type Project = {
   moreScreens?: Screenshot[];
   trace?: Trace;
   icon: IconName;
+  /** Shown on the home page, in the order below. Two fit best. */
+  featured?: boolean;
   live: string;
   github: string;
 };
 
 export const projects: Project[] = [
-  {
-    slug: "applywise",
-    name: "ApplyWise",
-    summary: "A private workspace that keeps a whole job search in one place.",
-    team: "Solo project",
-    problem:
-      "A job search ends up scattered across spreadsheets, inboxes and folders of résumé files. It gets hard to know which résumé went where, or what to do next.",
-    built: [
-      "An application tracker that links each role to its deadline, interviews, notes and the résumé that was sent.",
-      "A résumé checker that scores a file and explains every point it adds or removes.",
-      "A résumé builder that exports a text-based A4 PDF.",
-    ],
-    decision: {
-      title: "Rules set the score, and AI only explains it",
-      text: "Asking a language model for a score gives a different answer each time. I used fixed rules, so the same résumé always gets the same score. Gemini can describe the result in plain language, but it never changes the number.",
-    },
-    tech: ["ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server", "Bootstrap"],
-    screenshot: { image: applywise, alt: "ApplyWise job tracker page" },
-    trace: applywiseTrace,
-    icon: "clipboard",
-    live: "https://applywise.runasp.net",
-    github: "https://github.com/awaisbegin014/ApplyWise",
-  },
   {
     slug: "forked-nuces",
     name: "FORKED NUCES",
@@ -73,8 +52,33 @@ export const projects: Project[] = [
     screenshot: { image: forked, alt: "FORKED NUCES home page with an example project and its open issues" },
     trace: forkedTrace,
     icon: "fork",
+    featured: true,
     live: "https://forked-nuces.vercel.app",
     github: "https://github.com/awaisbegin014/FORKED-NUCES",
+  },
+  {
+    slug: "applywise",
+    name: "ApplyWise",
+    summary: "A private workspace that keeps a whole job search in one place.",
+    team: "Solo project",
+    problem:
+      "A job search ends up scattered across spreadsheets, inboxes and folders of résumé files. It gets hard to know which résumé went where, or what to do next.",
+    built: [
+      "An application tracker that links each role to its deadline, interviews, notes and the résumé that was sent.",
+      "A résumé checker that scores a file and explains every point it adds or removes.",
+      "A résumé builder that exports a text-based A4 PDF.",
+    ],
+    decision: {
+      title: "Rules set the score, and AI only explains it",
+      text: "Asking a language model for a score gives a different answer each time. I used fixed rules, so the same résumé always gets the same score. Gemini can describe the result in plain language, but it never changes the number.",
+    },
+    tech: ["ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server", "Bootstrap"],
+    screenshot: { image: applywise, alt: "ApplyWise job tracker page" },
+    trace: applywiseTrace,
+    icon: "clipboard",
+    featured: true,
+    live: "https://applywise.runasp.net",
+    github: "https://github.com/awaisbegin014/ApplyWise",
   },
   {
     slug: "psx-portfolio-analyzer",

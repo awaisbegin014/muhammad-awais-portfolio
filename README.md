@@ -36,12 +36,13 @@ The site is built around one idea: code is written, built, tested and shipped. K
 
 Keep to these rules when changing anything:
 
-1. **One color family and one accent.** Use the tokens in `globals.css`. The accent marks links, the current page and whatever is active.
+1. **One color family and one accent.** Use the tokens in `globals.css`. The accent marks links, the current page and whatever is active. Dark mode gives the same tokens softer, deeper values, so never write a color straight into a component.
 2. **One box.** Every card and frame uses the `panel` utility: same border, corner and fill.
-3. **One frame.** Every page has the same menu and opens with `PageHeading`. The menu is a sidebar on computers, a top bar on tablets and a bottom bar on phones.
-4. **One kind of icon.** Icons are 12 by 12 pixel grids in `PixelIcon.tsx`, in ink and accent.
-5. **One mark.** `Bit.tsx` is the logo. Its eyes may show a result, as in the contact form, but it stays small.
-6. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the small details.
+3. **One job per page.** The home page is a preview: two featured projects and the jobs at a glance. Details belong on their own pages, so nothing is repeated in full.
+4. **One frame.** Every page has the same menu and opens with `PageHeading`. The menu is a sidebar on computers, a top bar on tablets and a bottom bar on phones.
+5. **One kind of icon.** Icons are 12 by 12 pixel grids in `PixelIcon.tsx`, in ink and accent.
+6. **No mascot.** The name is the logo, and the browser tab shows a pixel terminal prompt.
+7. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the small details.
 
 Bricolage Grotesque is for headings, Instrument Sans for text and JetBrains Mono for real code and labels only.
 
@@ -51,7 +52,7 @@ On phones, anything that runs left to right on a computer runs top to bottom ins
 
 | Route | Content |
 | --- | --- |
-| `/` | Introduction, the four stages, projects and work history |
+| `/` | Introduction, the four stages, two featured projects and jobs at a glance |
 | `/projects` | Every project |
 | `/projects/[slug]` | The problem, what I built, one decision and a request followed through the code |
 | `/experience` | Jobs drawn as a Git history |
@@ -66,9 +67,11 @@ src/
     globals.css            Theme tokens, shared styles and animations
   components/
     Pipeline.tsx           The four stages on the home page
-    Bit.tsx                The logo
     PixelIcon.tsx          The icon set
     Sidebar.tsx            The frame around every page
+    ThemeToggle.tsx        Light and dark switch. The choice is saved in the browser
+    FeaturedProject.tsx    Projects on the home page, with a screenshot
+    JobLog.tsx             Jobs on the home page as Git output, one square per month
     GitGraph.tsx           Experience drawn as a Git history
     RequestTrack.tsx       The steps of one request through a project
     RequestPreview.tsx     Live preview of the contact request
@@ -83,7 +86,7 @@ public/
 
 ## Editing content
 
-All content lives in `src/data`. Adding an entry to `projects.ts` creates its page.
+All content lives in `src/data`. Adding an entry to `projects.ts` creates its page. Set `featured` on a project to show it on the home page.
 
 Walkthroughs in `traces.ts` should only link to code I wrote. The links are pinned to a commit in each repository, so later changes there don't shift the line numbers. To point at newer code, update the commit hash and check the line ranges.
 

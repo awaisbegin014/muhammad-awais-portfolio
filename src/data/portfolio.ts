@@ -7,6 +7,9 @@ export type Experience = {
   organization: string;
   place?: string;
   date: string;
+  /** First and last month as "2026-04". The last month is left out while I still work there. */
+  from: string;
+  to?: string;
   /** True while I still work there. */
   current?: boolean;
   highlights: string[];
@@ -42,6 +45,7 @@ export const jobs: Experience[] = [
     role: "Full-stack developer",
     organization: "Yellow Solutions",
     date: "Jul 2026 to present",
+    from: "2026-07",
     current: true,
     highlights: [
       "Built an internal CRM end to end for project management and data tracking.",
@@ -54,6 +58,8 @@ export const jobs: Experience[] = [
     organization: "Auton8",
     place: "Remote",
     date: "Aug to Sep 2026",
+    from: "2026-08",
+    to: "2026-09",
     highlights: [
       "Worked on an internal tool that records a user's steps and saves them for automated testing.",
       "Built reusable Next.js components, and Node.js and Express APIs that store the recordings in MongoDB.",
@@ -64,6 +70,8 @@ export const jobs: Experience[] = [
     organization: "BoxTech",
     place: "Dubai, remote",
     date: "Apr to Jun 2026",
+    from: "2026-04",
+    to: "2026-06",
     highlights: [
       "Developed a truck-tracking system used by several client organizations, with each one's data kept separate.",
       "Designed the PostgreSQL schemas and REST APIs for fleet tracking and reporting.",
@@ -71,6 +79,12 @@ export const jobs: Experience[] = [
     ],
   },
 ];
+
+/** Months in a job, counting the first and the last. A current job is counted up to the latest build. */
+export function monthsIn({ from, to = new Date().toISOString().slice(0, 7) }: Pick<Experience, "from" | "to">) {
+  const index = (month: string) => Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7));
+  return index(to) - index(from) + 1;
+}
 
 export const skillGroups: SkillGroup[] = [
   { title: "Interface", layer: "interface", skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },

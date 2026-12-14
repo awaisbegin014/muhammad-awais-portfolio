@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * Theme: the build pipeline.
  *
  * One color family (paper to ink) and one accent. The accent marks links, the
  * current page and whatever is active. Nothing else gets a color of its own.
  * Every box uses the same border, corner and fill: see `panel`.
+ * Dark mode uses the same names with other values, so components need no changes.
  */
 @theme static {
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -20,12 +23,27 @@
   --color-soft: #4a656c;
   --color-ink: #1d3a42;
   --color-accent: #a5493d;
+  --color-control: #7f9a9b;
 
   --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-paper: #1a2b30;
+    --color-light: #203439;
+    --color-card: #263c42;
+    --color-edge: #3a545a;
+    --color-deep: #5f8587;
+    --color-soft: #aac1c1;
+    --color-ink: #e4eeec;
+    --color-accent: #eda08f;
+  }
+
   html {
+    color-scheme: light;
     scroll-padding-top: 1.5rem;
     -webkit-tap-highlight-color: transparent;
   }
@@ -166,7 +184,7 @@
   width: 100%;
   margin-top: 0.375rem;
   padding: 0.625rem 0.875rem;
-  border: 2px solid #7f9a9b;
+  border: 2px solid var(--color-control);
   border-radius: 0.5rem;
   background: var(--color-light);
   font-weight: 400;
@@ -264,33 +282,44 @@
   }
 }
 
-/*
- * Project walkthrough: each stage switches on as the request reaches it. The
- * request runs down beside the stages, or across above them when they fit in a row.
- */
+/* Jobs on the home page: the command types itself, then each entry is printed. */
 
-.track-line {
+.log-command {
+  display: inline-block;
+  overflow: hidden;
+  width: calc(var(--length) * 1ch);
+  white-space: nowrap;
+  animation: type 900ms steps(var(--length)) backwards;
+}
+
+.log-entry {
+  --delay: calc(900ms + var(--order) * 260ms);
+  animation: fade 400ms var(--delay) backwards;
+}
+
+.log-line {
   transform-origin: 0 0;
-  animation: draw-down calc(var(--steps) * 420ms) linear backwards;
+  animation: draw-down 400ms calc(var(--delay) + 150ms) ease-out backwards;
 }
 
-.track-box {
-  top: calc(100% - 1.25rem);
-  left: 50%;
-  translate: -50% 0;
-  animation: travel-down calc(var(--steps) * 420ms) linear backwards;
+.log-month {
+  animation: pop 320ms calc(var(--delay) + 250ms + var(--month) * 70ms) var(--ease-out-strong) backwards;
 }
 
-@media (width >= 80rem) {
-  .track-line {
-    animation-name: draw;
+[data-waiting="true"] :is(.log-command, .log-entry, .log-line, .log-month) {
+  animation-play-state: paused;
+}
+
+@keyframes type {
+  from {
+    width: 0;
   }
+}
 
-  .track-box {
-    top: 50%;
-    left: calc(100% - 1.25rem);
-    translate: 0 -50%;
-    animation-name: travel;
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
   }
 }
 
@@ -306,20 +335,10 @@
   }
 }
 
-@keyframes travel {
-  from {
-    left: 0;
-  }
-}
-
-@keyframes travel-down {
-  from {
-    top: 0;
-  }
-}
+/* Project walkthrough: the steps switch on one after another. */
 
 .track-step {
-  animation: switch-on 500ms calc(var(--order) * 420ms) var(--ease-out-strong) backwards;
+  animation: switch-on 500ms calc(var(--order) * 220ms) var(--ease-out-strong) backwards;
 }
 
 @keyframes switch-on {
@@ -331,7 +350,7 @@
   }
 }
 
-[data-waiting="true"] :is(.track-line, .track-box, .track-step) {
+[data-waiting="true"] .track-step {
   animation-play-state: paused;
 }
 

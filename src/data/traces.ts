@@ -10,7 +10,9 @@ export const layers: Record<Layer, { label: string; icon: IconName }> = {
 
 export type TraceStep = {
   layer: Layer;
+  /** Three words or so. */
   title: string;
+  /** One short line. */
   detail: string;
   source: { label: string; href: string };
 };
@@ -32,7 +34,8 @@ function source(repository: Repository, path: string, start: number, end: number
   const file = path.slice(path.lastIndexOf("/") + 1).replace(/^\d+_/, "");
   return {
     label: `${file}:${start}`,
-    href: `https://github.com/awaisbegin014/${repository.name}/blob/${repository.commit}/${path}#L${start}-L${end}`,
+    // Folder names such as [requestId] have to be encoded, or GitHub answers with a 404.
+    href: `https://github.com/awaisbegin014/${repository.name}/blob/${repository.commit}/${encodeURI(path)}#L${start}-L${end}`,
   };
 }
 
@@ -41,32 +44,32 @@ export const forkedTrace: Trace = {
   steps: [
     {
       layer: "interface",
-      title: "The owner presses Accept",
-      detail: "The page sends the decision, then refreshes the request, the project and the notifications.",
+      title: "Press Accept",
+      detail: "The owner sends a decision.",
       source: source(forked, "client/src/app/(platform)/collaborations/page.tsx", 109, 146),
     },
     {
       layer: "server",
-      title: "Next.js passes it on",
-      detail: "The browser never talks to Django directly. A small route checks the request and forwards it.",
+      title: "Pass it on",
+      detail: "Next.js checks it and forwards it.",
       source: source(forked, "client/src/app/api/collaboration-requests/[requestId]/route.ts", 9, 19),
     },
     {
       layer: "data",
-      title: "Both records are locked",
-      detail: "The issue and the request are locked first, so two people can't change them at the same moment.",
+      title: "Lock the records",
+      detail: "Two people can't change them at once.",
       source: source(forked, "server/projects/views.py", 545, 558),
     },
     {
       layer: "server",
-      title: "Django checks who may decide",
-      detail: "Owners answer applications and students answer invitations. Anyone else gets a 403.",
+      title: "Check access",
+      detail: "Only the right person can decide.",
       source: source(forked, "server/projects/views.py", 569, 590),
     },
     {
       layer: "data",
-      title: "The answer and the alert save together",
-      detail: "The new status and the notification share one transaction, so nobody misses a decision.",
+      title: "Save and notify",
+      detail: "Both happen together, or not at all.",
       source: source(forked, "server/projects/views.py", 622, 651),
     },
   ],
@@ -77,32 +80,32 @@ export const applywiseTrace: Trace = {
   steps: [
     {
       layer: "interface",
-      title: "They upload a PDF or DOCX",
-      detail: "The form explains what will happen to the file before anything is sent.",
+      title: "Upload a résumé",
+      detail: "The form says what happens to the file.",
       source: source(applywise, "src/ApplyWise.Web/Views/ResumeAnalyzer/Index.cshtml", 46, 58),
     },
     {
       layer: "server",
-      title: "The file has to prove its type",
-      detail: "The first bytes must match the extension, so renaming a file to .pdf isn't enough.",
+      title: "Check the file",
+      detail: "The content must match its type.",
       source: source(applywise, "src/ApplyWise.Web/Services/ResumeStorage/ResumeIngestionService.cs", 207, 227),
     },
     {
       layer: "server",
-      title: "A separate process reads it",
-      detail: "If a broken or hostile file takes too long, that process is stopped and the website keeps running.",
+      title: "Read the text",
+      detail: "A separate process, stopped if it hangs.",
       source: source(applywise, "src/ApplyWise.Web/Services/ResumeAnalysis/ResumeTextExtractorService.cs", 101, 129),
     },
     {
       layer: "server",
-      title: "Fixed rules set the score",
-      detail: "The same résumé always scores the same. Gemini can explain the result but never changes it.",
+      title: "Score it",
+      detail: "Fixed rules decide. AI only explains.",
       source: source(applywise, "src/ApplyWise.Web/Services/ResumeAnalysis/AtsReadinessScorer.cs", 38, 68),
     },
     {
       layer: "data",
-      title: "The report belongs to one account",
-      detail: "SQL Server stores it against the user who asked. Other accounts get a 404.",
+      title: "Save the report",
+      detail: "Only that user can open it.",
       source: source(applywise, "src/ApplyWise.Web/Services/ResumeAnalysis/ResumeAnalysisStore.cs", 73, 90),
     },
   ],
@@ -113,32 +116,32 @@ export const psxTrace: Trace = {
   steps: [
     {
       layer: "interface",
-      title: "They drop in a CSV file",
-      detail: "Drag and drop or the file picker both work, and the file stays on the page until it is sent.",
+      title: "Drop in a CSV",
+      detail: "Drag it in or pick a file.",
       source: source(psx, "client/src/components/FileUpload.tsx", 15, 28),
     },
     {
       layer: "server",
-      title: "The file stays in memory",
-      detail: "Express reads one size-limited file and never writes it to disk, so no trades are kept.",
+      title: "Read the file",
+      detail: "Kept in memory, never on disk.",
       source: source(psx, "server/src/routes/portfolio-route.ts", 13, 19),
     },
     {
       layer: "server",
-      title: "Every row is checked",
-      detail: "Problems are collected with their row numbers, so the user can fix them all in one go.",
+      title: "Check every row",
+      detail: "Errors come with row numbers.",
       source: source(psx, "server/src/services/csv-parser.ts", 123, 143),
     },
     {
       layer: "data",
-      title: "Prices come from the server",
-      detail: "Current prices are read from a file the server owns. An upload can't change them.",
+      title: "Load the prices",
+      detail: "From the server, not the upload.",
       source: source(psx, "server/src/services/price-loader.ts", 5, 16),
     },
     {
       layer: "server",
-      title: "Holdings are worked out in order",
-      detail: "Trades run by date with exact decimals, and selling more shares than you hold is refused.",
+      title: "Add it all up",
+      detail: "Exact decimals, in date order.",
       source: source(psx, "server/src/domain/portfolio-calculator.ts", 91, 137),
     },
   ],
