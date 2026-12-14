@@ -21,7 +21,7 @@ export type SkillGroup = {
   skills: string[];
 };
 
-export const siteUrl = "https://muhammad-awais-dev.vercel.app";
+export const siteUrl = "https://www.awaisshaikh.com";
 
 export const owner = {
   name: "Muhammad Awais",
