@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 
+import { DemoClip } from "@/components/DemoClip";
 import { PageTransition } from "@/components/PageTransition";
 import { PixelIcon } from "@/components/PixelIcon";
 import { RequestTrack } from "@/components/RequestTrack";
@@ -33,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = findProject((await params).slug);
   if (!project) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const screens = [project.screenshot, ...(project.moreScreens ?? [])];
+  const screens = [...(project.demo ? [] : [project.screenshot]), ...(project.moreScreens ?? [])];
 
   return (
     <PageTransition>
@@ -104,8 +105,16 @@ export default async function ProjectPage({ params }: Props) {
         )}
 
         <section className="mt-14">
-          <h2 className="section-title">How it looks</h2>
+          <h2 className="section-title">{project.demo ? "See it working" : "How it looks"}</h2>
           <div className="mt-5 space-y-6">
+            {project.demo && (
+              <figure className="panel overflow-hidden">
+                <DemoClip {...project.demo} poster={project.screenshot.image.src} />
+                <figcaption className="border-t-2 border-edge px-4 py-2.5 text-[0.9375rem] text-soft">
+                  {project.demo.label}
+                </figcaption>
+              </figure>
+            )}
             {screens.map((screen) => (
               <figure key={screen.alt} className="panel overflow-hidden">
                 <Image
