@@ -67,14 +67,7 @@ export function JobLog({ jobs }: { jobs: (Experience & { months: number })[] }) 
               }`}
             />
             <div>
-              <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl leading-7">
-                {job.organization}
-                {job.current && (
-                  <span className="rounded-md border-2 border-accent px-1.5 font-mono text-xs font-semibold leading-5 tracking-normal text-accent">
-                    HEAD, now
-                  </span>
-                )}
-              </h3>
+              <h3 className="text-xl leading-7">{job.organization}</h3>
               <p className="text-soft">{job.role}</p>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:block sm:space-y-2.5 sm:pt-0.5">

@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: Props) {
           <section className="mt-14">
             <h2 className="section-title">Follow one request</h2>
             <p className="mb-6 mt-2 max-w-[60ch] text-soft">
-              One real action moving through the pipeline. Each file name opens the code I wrote for it.
+              One real action, step by step. Open a box to see the code I wrote for it.
             </p>
             <RequestTrack trace={project.trace} />
           </section>
