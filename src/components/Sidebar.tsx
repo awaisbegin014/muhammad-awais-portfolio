@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 
 import { navItems, owner } from "@/data/portfolio";
 
-import { Bit } from "./Bit";
 import { PixelIcon } from "./PixelIcon";
 
 const elsewhere = [
@@ -24,9 +23,8 @@ export function Sidebar() {
       style={{ viewTransitionName: "sidebar" }}
     >
       <div className="px-5 py-3 sm:px-3 lg:px-4 lg:pb-0 lg:pt-6">
-        <Link href="/" transitionTypes={["nav-back"]} className="flex items-center gap-3 rounded-lg">
-          <Bit className="size-9" />
-          <span className="font-display text-xl font-bold leading-tight sm:max-md:sr-only">{owner.name}</span>
+        <Link href="/" transitionTypes={["nav-back"]} className="block whitespace-nowrap rounded-lg py-1 font-display text-xl font-bold leading-tight sm:max-md:text-lg lg:text-2xl">
+          {owner.name}
         </Link>
         <p className="mt-5 hidden border-y-2 border-edge py-4 text-soft lg:block">
           Software developer in Karachi. This is where I build, test and ship things.
@@ -37,7 +35,7 @@ export function Sidebar() {
         className="fixed inset-x-0 bottom-0 border-t-2 border-edge bg-paper px-1 pb-[env(safe-area-inset-bottom)] sm:static sm:border-t-0 sm:p-0 lg:px-2 lg:pb-3 lg:pt-4"
         style={{ viewTransitionName: "menu" }}
       >
-        <ul className="flex text-[0.6875rem] min-[22.5rem]:text-xs sm:gap-x-1 sm:text-[1.0625rem] lg:flex-col lg:gap-1">
+        <ul className="flex text-[0.6875rem] min-[22.5rem]:text-xs sm:text-base md:gap-x-1 md:text-[1.0625rem] lg:flex-col lg:gap-1">
           {navItems.map((item) => {
             const isCurrent = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (

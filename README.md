@@ -41,7 +41,7 @@ Keep to these rules when changing anything:
 3. **One job per page.** The home page is a preview: two featured projects and the jobs at a glance. Details belong on their own pages, so nothing is repeated in full.
 4. **One frame.** Every page has the same menu and opens with `PageHeading`. The menu is a sidebar on computers, a top bar on tablets and a bottom bar on phones.
 5. **One kind of icon.** Icons are 12 by 12 pixel grids in `PixelIcon.tsx`, in ink and accent.
-6. **One mark.** `Bit.tsx` is the logo. Its eyes may show a result, as in the contact form, but it stays small.
+6. **No mascot.** The name is the logo, and the browser tab shows a pixel A.
 7. **Plain labels.** Menu items stay as ordinary words. The theme belongs in the small details.
 
 Bricolage Grotesque is for headings, Instrument Sans for text and JetBrains Mono for real code and labels only.
@@ -67,7 +67,6 @@ src/
     globals.css            Theme tokens, shared styles and animations
   components/
     Pipeline.tsx           The four stages on the home page
-    Bit.tsx                The logo
     PixelIcon.tsx          The icon set
     Sidebar.tsx            The frame around every page
     FeaturedProject.tsx    Projects on the home page, with a screenshot
