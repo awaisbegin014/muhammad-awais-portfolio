@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- The source of public/resume.pdf. Run `npm run resume` after editing. Keep it to one page and one column, so hiring software can read it. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Muhammad Awais - Software Developer</title>
+    <meta name="author" content="Muhammad Awais" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/latin-400.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/latin-600.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/latin-700.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/latin-700.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/latin-800.css" />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 210mm;
+        padding: 12mm 14mm 9mm;
+        color: #1d2f35;
+        font: 9.8pt/1.42 "Instrument Sans", sans-serif;
+        font-variant-ligatures: none;
+        print-color-adjust: exact;
+      }
+      a {
+        color: #1d5a66;
+        text-decoration: none;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 8mm;
+      }
+      h1,
+      h2 {
+        color: #1d3a42;
+        font-family: "Bricolage Grotesque", sans-serif;
+      }
+      h1 {
+        font-size: 24pt;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+      }
+      .role {
+        margin: 0.8mm 0 1.6mm;
+        color: #a5493d;
+        font-size: 11pt;
+        font-weight: 600;
+      }
+      .qr {
+        width: 17mm;
+        height: 17mm;
+        flex: none;
+      }
+      h2 {
+        margin: 3.7mm 0 1.6mm;
+        padding-bottom: 0.6mm;
+        border-bottom: 0.4mm solid #c6d8d5;
+        font-size: 12pt;
+        font-weight: 700;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 6mm;
+        margin-top: 1.8mm;
+      }
+      h3 {
+        font-size: 10.1pt;
+        font-weight: 700;
+      }
+      h3 span,
+      .when {
+        color: #4a656c;
+        font-weight: 400;
+      }
+      .when {
+        flex: none;
+      }
+      ul {
+        padding-left: 3.8mm;
+      }
+      li::marker {
+        color: #a5493d;
+      }
+      li {
+        padding-left: 0.4mm;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Muhammad Awais</h1>
+        <p class="role">Software Developer</p>
+        <p>
+          <a href="https://www.awaisshaikh.com">awaisshaikh.com</a> | <a href="https://github.com/awaisbegin014">github.com/awaisbegin014</a> |
+          <a href="https://www.linkedin.com/in/muhammad-awais14/">linkedin.com/in/muhammad-awais14</a>
+        </p>
+        <p>
+          <a href="mailto:awaisshaikhcs786@gmail.com">awaisshaikhcs786@gmail.com</a> | <a href="tel:+923272726270">+92 327 2726270</a> | Karachi,
+          Pakistan
+        </p>
+      </div>
+      <a href="https://www.awaisshaikh.com" class="qr"><img class="qr" src="qr.svg" alt="" /></a>
+    </header>
+
+    <h2>Summary</h2>
+    <p>
+      Software developer and final-year Computer Science student at FAST-NUCES. I build complete web applications with React, Next.js, Node.js,
+      Django and ASP.NET Core, and integrate AI where it helps solve a real problem.
+    </p>
+
+    <h2>Experience</h2>
+    <div class="row"><h3>Full-Stack Developer, Yellow Solutions <span>| Full-time</span></h3><p class="when">Jul 2026 - Present</p></div>
+    <ul>
+      <li>Built an internal CRM end to end, frontend and backend, for in-house project management and data tracking.</li>
+      <li>Delivered five full-stack client websites, with five more client projects in progress.</li>
+      <li>Maintained and improved Yellow Tools, Yellow Agency and yellowsolutions.pk, and worked on a learning platform.</li>
+    </ul>
+    <div class="row"><h3>Developer Intern, Auton8 <span>| Remote</span></h3><p class="when">Aug 2026 - Sep 2026</p></div>
+    <ul>
+      <li>Developed features for an internal tool that records a user's steps and saves them for automated testing.</li>
+      <li>Built reusable Next.js components, and Node.js and Express REST APIs that store the recordings in MongoDB.</li>
+    </ul>
+    <div class="row"><h3>Full-Stack Developer, BoxTech <span>| Contract, Dubai, remote</span></h3><p class="when">Apr 2026 - Jun 2026</p></div>
+    <ul>
+      <li>Developed a multi-tenant truck-tracking system that keeps each client organization's data separate.</li>
+      <li>Designed PostgreSQL schemas and REST APIs for fleet tracking and reporting.</li>
+      <li>Built an AI chatbot backend with conversation management, message storage and API integrations.</li>
+    </ul>
+
+    <h2>Projects</h2>
+    <div class="row">
+      <h3>ApplyWise <span>| Solo project | ASP.NET Core MVC, C#, Entity Framework Core, SQL Server</span></h3>
+      <p class="when"><a href="https://applywise.runasp.net">Live</a> | <a href="https://github.com/awaisbegin014/ApplyWise">Code</a></p>
+    </div>
+    <ul>
+      <li>Job search workspace with an application tracker, a résumé checker and a builder that exports text-based PDFs.</li>
+      <li>Fixed rules set each résumé's score, so the same file always gets the same result. Gemini only explains it.</li>
+    </ul>
+    <div class="row">
+      <h3>FORKED NUCES <span>| Team of three | Next.js, Django REST Framework, PostgreSQL, Redis, Docker</span></h3>
+      <p class="when"><a href="https://forked-nuces.vercel.app">Live</a> | <a href="https://github.com/awaisbegin014/FORKED-NUCES">Code</a></p>
+    </div>
+    <ul>
+      <li>Platform where FAST-NUCES students find people to finish their projects with.</li>
+      <li>Built collaboration requests, notifications, the activity leaderboard, moderation tools and the deployment setup.</li>
+    </ul>
+    <div class="row">
+      <h3>PSX Portfolio Analyzer <span>| Solo project | React, TypeScript, Express, Zod, Vitest</span></h3>
+      <p class="when"><a href="https://psx-portfolio-analyzer.vercel.app">Live</a> | <a href="https://github.com/awaisbegin014/psx-portfolio-analyzer">Code</a></p>
+    </div>
+    <ul>
+      <li>Turns a CSV of Pakistan Stock Exchange trades into clear holdings, average cost and profit.</li>
+      <li>Uses exact decimals for every calculation, with automated tests for the parser, the calculator and the API.</li>
+    </ul>
+    <div class="row">
+      <h3>Guilty by Data <span>| Team of two | React, TypeScript, Tailwind CSS, Supabase</span></h3>
+      <p class="when"><a href="https://guilty-by-data.vercel.app">Live</a> | <a href="https://github.com/awaisbegin014/Guilty-by-Data">Code</a></p>
+    </div>
+    <ul>
+      <li>Led a data contest, wrote its questions, and built the frontend. My teammate built the backend and scoring.</li>
+    </ul>
+    <div class="row">
+      <h3>Investment Recommendation System <span>| Team of three | Python, Pandas, scikit-learn, Streamlit</span></h3>
+      <p class="when"><a href="https://github.com/awaisbegin014/Investment-Recommendation-System">Code</a></p>
+    </div>
+    <ul>
+      <li>Recommends stocks and funds by combining collaborative (SVD), content-based and risk-based filtering.</li>
+    </ul>
+
+    <h2>Technical Skills</h2>
+    <p><b>Languages:</b> JavaScript, TypeScript, Python, C#, SQL, C, C++</p>
+    <p><b>Frameworks:</b> React, Next.js, Node.js, Express, Django REST Framework, ASP.NET Core, Tailwind CSS</p>
+    <p><b>Databases:</b> PostgreSQL, SQL Server, MongoDB, MySQL, Redis, Supabase</p>
+    <p><b>AI and machine learning:</b> LLM fine-tuning, deep learning, recommender systems, Pandas, scikit-learn</p>
+    <p><b>Tools:</b> Git, GitHub Actions, Docker, Linux, Vercel, Render, WordPress</p>
+
+    <h2>Education and Activities</h2>
+    <div class="row" style="margin-top: 0"><h3>BS Computer Science, FAST-NUCES, Karachi <span>| CGPA 3.12 / 4.00</span></h3><p class="when">2023 - 2027 (expected)</p></div>
+    <p><b>Awards:</b> Coder Cup, batch runner-up. Vibe Coding Competition, runner-up.</p>
+    <p><b>Leadership:</b> Head of workshops at the GitHub Society, teaching Git, GitHub and Copilot. Co-head of CodeSprint.</p>
+  </body>
+</html>
