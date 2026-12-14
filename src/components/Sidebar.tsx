@@ -29,7 +29,7 @@ export function Sidebar() {
           <span className="font-display text-xl font-bold leading-tight sm:max-md:sr-only">{owner.name}</span>
         </Link>
         <p className="mt-5 hidden border-y-2 border-edge py-4 text-soft lg:block">
-          Full-stack developer in Karachi. This is where I build, test and ship things.
+          Software developer in Karachi. This is where I build, test and ship things.
         </p>
       </div>
       <nav

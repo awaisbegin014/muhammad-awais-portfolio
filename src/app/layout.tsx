@@ -11,9 +11,9 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-br
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
-const title = "Muhammad Awais, full-stack developer";
+const title = "Muhammad Awais, software developer";
 const description =
-  "Full-stack developer in Karachi. See the products I've built, how they work and the code behind them.";
+  "Software developer in Karachi, building full-stack web applications with AI integration. See my projects and how they work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

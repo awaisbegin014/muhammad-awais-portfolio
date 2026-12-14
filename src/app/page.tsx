@@ -19,8 +19,10 @@ export default function HomePage() {
         <div>
           <h1 className="page-title">Hey, I&apos;m Awais.</h1>
           <p className="lead mt-4 max-w-[40ch]">
-            I&apos;m a full-stack developer at Yellow Solutions in Karachi. I take products from the first line of code
-            to something people use.
+            I&apos;m a software developer studying Computer Science at{" "}
+            <span className="whitespace-nowrap">FAST-NUCES</span>. When someone says{" "}
+            <span className="font-semibold text-ink">&ldquo;there must be an easier way,&rdquo;</span> I like to build it,
+            from the web app to the AI behind it.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/projects" className="button">
