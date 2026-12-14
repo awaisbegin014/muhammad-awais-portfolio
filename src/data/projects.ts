@@ -25,6 +25,8 @@ export type Project = {
   moreScreens?: Screenshot[];
   trace?: Trace;
   icon: IconName;
+  /** Shown on the home page. Two fit best. */
+  featured?: boolean;
   live: string;
   github: string;
 };
@@ -50,6 +52,7 @@ export const projects: Project[] = [
     screenshot: { image: applywise, alt: "ApplyWise job tracker page" },
     trace: applywiseTrace,
     icon: "clipboard",
+    featured: true,
     live: "https://applywise.runasp.net",
     github: "https://github.com/awaisbegin014/ApplyWise",
   },
@@ -96,6 +99,7 @@ export const projects: Project[] = [
     screenshot: { image: psx, alt: "PSX Portfolio Analyzer results with total value and a table of holdings" },
     trace: psxTrace,
     icon: "chart",
+    featured: true,
     live: "https://psx-portfolio-analyzer.vercel.app",
     github: "https://github.com/awaisbegin014/psx-portfolio-analyzer",
   },

@@ -26,7 +26,7 @@ function Months({ count, current }: { count: number; current?: boolean }) {
   );
 }
 
-/** My jobs as the output of a Git command, newest first. The full graph is on the experience page. */
+/** My jobs as the output of a Git command, newest first. What I did in each one is on the experience page. */
 export function JobLog({ jobs }: { jobs: (Experience & { months: number })[] }) {
   const root = useRef<HTMLDivElement>(null);
   const waiting = useWaiting(root);
@@ -51,18 +51,18 @@ export function JobLog({ jobs }: { jobs: (Experience & { months: number })[] }) 
         {jobs.map((job, index) => (
           <li
             key={job.organization}
-            className="log-entry relative grid gap-x-8 gap-y-3 py-5 pl-11 pr-4 sm:grid-cols-[1fr_10rem] sm:pl-14 sm:pr-5"
+            className="log-entry relative grid gap-x-8 gap-y-2 py-4 pl-11 pr-4 sm:grid-cols-[1fr_10rem] sm:pl-14 sm:pr-5"
             style={order(index)}
           >
             {index < jobs.length - 1 && (
               <span
                 aria-hidden="true"
-                className="log-line absolute -bottom-7 left-[1.4375rem] top-9 w-0.5 bg-deep sm:left-[1.8125rem]"
+                className="log-line absolute -bottom-7 left-[1.4375rem] top-8 w-0.5 bg-deep sm:left-[1.8125rem]"
               />
             )}
             <span
               aria-hidden="true"
-              className={`absolute left-4 top-[1.625rem] size-4 rounded-full sm:left-[1.375rem] ${
+              className={`absolute left-4 top-[1.375rem] size-4 rounded-full sm:left-[1.375rem] ${
                 job.current ? "git-head bg-accent" : "border-[3px] border-soft bg-light"
               }`}
             />
@@ -76,7 +76,6 @@ export function JobLog({ jobs }: { jobs: (Experience & { months: number })[] }) 
                 )}
               </h3>
               <p className="text-soft">{job.role}</p>
-              <p className="mt-1.5 max-w-[58ch]">{job.highlights[0]}</p>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:block sm:space-y-2.5 sm:pt-0.5">
               <p className="text-[0.9375rem] text-soft">{job.date}</p>

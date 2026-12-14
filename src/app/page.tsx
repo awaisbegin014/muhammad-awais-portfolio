@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { FeaturedProject } from "@/components/FeaturedProject";
 import { JobLog } from "@/components/JobLog";
 import { PageTransition } from "@/components/PageTransition";
 import { Pipeline } from "@/components/Pipeline";
-import { ProjectCard } from "@/components/ProjectCard";
 import { jobs, monthsIn, owner } from "@/data/portfolio";
-import { projects } from "@/data/projects";
+import { projects, smallerProjects } from "@/data/projects";
 
 import portrait from "../../public/portrait.webp";
 
@@ -45,16 +45,19 @@ export default function HomePage() {
       <section aria-labelledby="projects-heading" className="mt-14">
         <div className="flex items-center justify-between gap-x-4 sm:justify-start">
           <h2 id="projects-heading" className="section-title">
-            Latest builds
+            Selected projects
           </h2>
           <Link href="/projects" className="button-quiet shrink-0">
-            All projects
+            See all {projects.length + smallerProjects.length}
+            <span className="sr-only"> projects</span>
           </Link>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} number={index + 1} />
-          ))}
+          {projects
+            .filter((project) => project.featured)
+            .map((project) => (
+              <FeaturedProject key={project.slug} project={project} />
+            ))}
         </div>
       </section>
 
