@@ -12,9 +12,9 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-br
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
-const title = "Muhammad Awais, software developer & researcher";
+const title = "Muhammad Awais, software engineer";
 const description =
-  "Software developer in Karachi building full-stack products and applied AI systems, with current research in computer vision.";
+  "Software engineer in Karachi building intelligent systems end to end, from product interfaces to model-driven features.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

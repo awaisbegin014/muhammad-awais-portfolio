@@ -6,7 +6,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { owner, socialImage } from "@/data/portfolio";
 import { gmailComposeUrl } from "@/lib/email";
 
-const description = "Contact Muhammad Awais about software roles, applied AI projects or research conversations.";
+const description = "Contact Muhammad Awais about intelligent software systems, engineering roles or research problems.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -29,8 +29,7 @@ export default function ContactPage() {
   return (
     <PageTransition>
       <PageHeading icon="mail" title="Contact">
-        Tell me about a software role, an applied AI problem or a research conversation. Your message goes straight to
-        my inbox.
+        Tell me about a product, an engineering role or a research problem. Your message goes straight to my inbox.
       </PageHeading>
       <ContactForm />
       <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-1 border-t-2 border-edge pt-6">

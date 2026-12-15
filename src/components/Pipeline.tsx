@@ -9,7 +9,7 @@ const stages: { name: string; icon: IconName; tools: string }[] = [
   { name: "Ship", icon: "server", tools: "Deploy, observe, improve" },
 ];
 
-/** The same evidence-led loop for product work, applied AI and research. */
+/** One evidence-led loop from a problem to a useful, evaluated system. */
 export function Pipeline() {
   return (
     <ol className="panel p-5 sm:grid sm:grid-cols-4 sm:gap-x-6">

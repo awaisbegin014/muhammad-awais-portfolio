@@ -21,9 +21,9 @@ export default function HomePage() {
         <div>
           <h1 className="page-title">Hey, I&apos;m Awais.</h1>
           <p className="lead mt-4 max-w-[46ch] [&_strong]:font-semibold [&_strong]:text-accent">
-            I build and ship <strong>full-stack products</strong>, from interfaces and APIs to data and deployment. I
-            also develop <strong>applied AI</strong> features and currently work on <strong>computer vision research</strong>
-            —three directions joined by careful evaluation and useful software.
+            I build <strong>intelligent software systems</strong> end to end—from product interfaces and APIs to data,
+            deployment and model-driven features. I care about software that works beyond a demo: useful, explainable
+            and tested against evidence, with current work extending into computer vision.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/projects" className="button">

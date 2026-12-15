@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { owner } from "@/data/portfolio";
 
-export const alt = `${owner.name}, software developer working across full-stack products, applied AI and research`;
+export const alt = `${owner.name}, software engineer building intelligent systems end to end`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, letterSpacing: -2 }}>{owner.name}</div>
           <div style={{ fontSize: 40, marginTop: 12, color: "#4a656c" }}>
-            Full-stack products · Applied AI · Computer vision research
+            Intelligent software, built end to end
           </div>
         </div>
         <div style={{ display: "flex", gap: 16 }}>

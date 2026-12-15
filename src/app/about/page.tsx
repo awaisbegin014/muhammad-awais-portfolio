@@ -5,7 +5,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { PixelIcon } from "@/components/PixelIcon";
 import { awards, community, education, focusAreas, owner, skillGroups, socialImage } from "@/data/portfolio";
 
-const description = "Muhammad Awais works across full-stack product engineering, applied AI and computer vision research.";
+const description = "Muhammad Awais builds intelligent software systems end to end, from product interfaces to model-driven features.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -19,17 +19,17 @@ export default function AboutPage() {
   return (
     <PageTransition>
       <PageHeading icon="person" title="About me">
-        I&apos;m {owner.name}, a software developer working where product engineering, AI and research overlap.
+        I&apos;m {owner.name}, a software engineer who builds intelligent systems end to end.
       </PageHeading>
       <p className="mt-4 max-w-[60ch]">
-        I work full-time while finishing my Computer Science degree, and I lead Git and GitHub workshops on campus. I
-        build client products and internal systems end to end, develop AI features where they improve a real workflow,
-        and currently pursue computer vision research alongside that work.
+        Alongside my Computer Science degree, I have built client products and internal systems from interface to
+        deployment, integrated model-driven features into real workflows, and led Git and GitHub workshops on campus.
+        My current computer vision research strengthens the same practice through experiments and evaluation.
       </p>
 
       <section aria-labelledby="focus-heading" className="mt-14">
         <h2 id="focus-heading" className="section-title">
-          Three connected directions
+          One end-to-end practice
         </h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {focusAreas.map((area) => (
@@ -41,10 +41,10 @@ export default function AboutPage() {
           ))}
         </div>
         <div className="panel mt-4 border-l-4 border-l-accent p-5 sm:p-6">
-          <h3 className="text-xl">Current research direction</h3>
+          <h3 className="text-xl">Research in the same loop</h3>
           <p className="mt-2 max-w-[66ch]">
-            I am working on computer vision research with an emphasis on disciplined experiments, evaluation and clear
-            reporting. Public notes and results will appear here when the work is ready to share.
+            My current computer vision work applies the same standard I use in production software: define the problem,
+            run disciplined experiments, evaluate failure cases and communicate the result clearly.
           </p>
         </div>
       </section>

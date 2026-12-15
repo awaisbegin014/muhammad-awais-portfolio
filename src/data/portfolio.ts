@@ -31,7 +31,7 @@ export const socialImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Muhammad Awais — full-stack products, applied AI and computer vision research",
+  alt: "Muhammad Awais — intelligent software, built end to end",
 };
 
 export const owner = {
@@ -55,9 +55,9 @@ export const jobs: Experience[] = [
   {
     role: "Full-stack developer",
     organization: "Yellow Solutions",
-    date: "Jul 2026 to present",
+    date: "Jul to Dec 2026",
     from: "2026-07",
-    current: true,
+    to: "2026-12",
     highlights: [
       "Built an internal CRM end to end for project management and data tracking.",
       "Delivered five full-stack client websites, with five more client projects in progress.",
@@ -93,19 +93,19 @@ export const jobs: Experience[] = [
 
 export const focusAreas: FocusArea[] = [
   {
-    title: "Product engineering",
+    title: "Product layer",
     icon: "window",
-    description: "Interfaces, APIs, data models and deployments designed as one dependable product.",
+    description: "Interfaces, APIs, data models and deployments designed as one dependable system.",
   },
   {
-    title: "Applied AI",
+    title: "Intelligence layer",
     icon: "chart",
-    description: "AI features built around a useful workflow, with deterministic rules where consistency matters.",
+    description: "Model-driven features integrated into a useful workflow, with deterministic rules where consistency matters.",
   },
   {
-    title: "Computer vision research",
+    title: "Evidence layer",
     icon: "magnifier",
-    description: "Current research work grounded in experiments, evaluation and clear technical communication.",
+    description: "Tests, experiments and research used to measure behaviour and explain why a system can be trusted.",
   },
 ];
 

@@ -20,8 +20,8 @@ export default function ProjectsPage() {
   return (
     <PageTransition>
       <PageHeading icon="package" title="Projects">
-        Four detailed case studies across product engineering, applied AI and data systems, followed by smaller team
-        projects. Open one to see the problem, my part and the decisions behind it.
+        Four detailed case studies showing how I build systems end to end, followed by smaller team projects. Open one
+        to see the problem, my part and the decisions behind it.
       </PageHeading>
       <div className="mt-9 grid gap-4 sm:grid-cols-2">
         {projects.map((project, index) => (
