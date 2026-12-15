@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageHeading } from "@/components/PageHeading";
 import { PageTransition } from "@/components/PageTransition";
 import { ProjectCard } from "@/components/ProjectCard";
+import { socialImage } from "@/data/portfolio";
 import { projects, smallerProjects } from "@/data/projects";
 
 const description = "Products and tools built by Muhammad Awais, with a look at how each one works.";
@@ -11,15 +12,16 @@ export const metadata: Metadata = {
   title: "Projects",
   description,
   alternates: { canonical: "/projects" },
-  openGraph: { title: "Projects", description, url: "/projects" },
+  openGraph: { title: "Projects", description, url: "/projects", images: [socialImage] },
+  twitter: { title: "Projects", description, images: [socialImage.url] },
 };
 
 export default function ProjectsPage() {
   return (
     <PageTransition>
       <PageHeading icon="package" title="Projects">
-        Everything here has been built and shipped. Open one to see the problem, my part in it, and a real request
-        followed through the code.
+        Four detailed case studies across product engineering, applied AI and data systems, followed by smaller team
+        projects. Open one to see the problem, my part and the decisions behind it.
       </PageHeading>
       <div className="mt-9 grid gap-4 sm:grid-cols-2">
         {projects.map((project, index) => (
@@ -29,7 +31,7 @@ export default function ProjectsPage() {
 
       <section aria-labelledby="more-heading" className="mt-14">
         <h2 id="more-heading" className="section-title">
-          Smaller team projects
+          More team projects
         </h2>
         <ul className="mt-5 divide-y-2 divide-edge border-y-2 border-edge">
           {smallerProjects.map((project) => (

@@ -3,13 +3,13 @@ import type { CSSProperties } from "react";
 import { PixelIcon, type IconName } from "./PixelIcon";
 
 const stages: { name: string; icon: IconName; tools: string }[] = [
-  { name: "Code", icon: "computer", tools: "React, Node.js, Django, .NET" },
-  { name: "Build", icon: "package", tools: "Docker, GitHub Actions" },
-  { name: "Test", icon: "clipboard", tools: "Vitest, API tests" },
-  { name: "Ship", icon: "server", tools: "Vercel, Render, Linux" },
+  { name: "Frame", icon: "magnifier", tools: "Problem, evidence, constraints" },
+  { name: "Build", icon: "computer", tools: "Web systems, data, models" },
+  { name: "Evaluate", icon: "clipboard", tools: "Tests, experiments, failure cases" },
+  { name: "Ship", icon: "server", tools: "Deploy, observe, improve" },
 ];
 
-/** How a project gets from code to people, with the tools used at each stage. */
+/** The same evidence-led loop for product work, applied AI and research. */
 export function Pipeline() {
   return (
     <ol className="panel p-5 sm:grid sm:grid-cols-4 sm:gap-x-6">

@@ -1,7 +1,5 @@
 import type { IconName } from "@/components/PixelIcon";
 
-import type { Layer } from "./traces";
-
 export type Experience = {
   role: string;
   organization: string;
@@ -17,11 +15,24 @@ export type Experience = {
 
 export type SkillGroup = {
   title: string;
-  layer?: Layer;
+  icon: IconName;
   skills: string[];
 };
 
+export type FocusArea = {
+  title: string;
+  icon: IconName;
+  description: string;
+};
+
 export const siteUrl = "https://www.awaisshaikh.com";
+
+export const socialImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Muhammad Awais — full-stack products, applied AI and computer vision research",
+};
 
 export const owner = {
   name: "Muhammad Awais",
@@ -80,6 +91,24 @@ export const jobs: Experience[] = [
   },
 ];
 
+export const focusAreas: FocusArea[] = [
+  {
+    title: "Product engineering",
+    icon: "window",
+    description: "Interfaces, APIs, data models and deployments designed as one dependable product.",
+  },
+  {
+    title: "Applied AI",
+    icon: "chart",
+    description: "AI features built around a useful workflow, with deterministic rules where consistency matters.",
+  },
+  {
+    title: "Computer vision research",
+    icon: "magnifier",
+    description: "Current research work grounded in experiments, evaluation and clear technical communication.",
+  },
+];
+
 /** Months in a job, counting the first and the last. A current job is counted up to the latest build. */
 export function monthsIn({ from, to = new Date().toISOString().slice(0, 7) }: Pick<Experience, "from" | "to">) {
   const index = (month: string) => Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7));
@@ -87,15 +116,16 @@ export function monthsIn({ from, to = new Date().toISOString().slice(0, 7) }: Pi
 }
 
 export const skillGroups: SkillGroup[] = [
-  { title: "Interface", layer: "interface", skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
-  { title: "Server", layer: "server", skills: ["Node.js", "Express", "Django REST Framework", "ASP.NET Core"] },
-  { title: "Data", layer: "data", skills: ["PostgreSQL", "SQL Server", "MongoDB", "MySQL", "Redis", "Supabase"] },
+  { title: "Product engineering", icon: "window", skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+  { title: "Backend systems", icon: "server", skills: ["Node.js", "Express", "Django REST Framework", "ASP.NET Core"] },
+  { title: "Data and delivery", icon: "database", skills: ["PostgreSQL", "SQL Server", "MongoDB", "Redis", "Docker", "GitHub Actions", "Linux"] },
   {
-    title: "Machine learning",
-    skills: ["Pandas", "scikit-learn", "recommender systems", "deep learning", "LLM fine-tuning"],
+    title: "AI and research",
+    icon: "magnifier",
+    skills: ["Python", "Pandas", "scikit-learn", "recommender systems", "deep learning", "LLM fine-tuning", "computer vision"],
   },
-  { title: "Languages", skills: ["JavaScript", "TypeScript", "Python", "C#", "C", "C++", "SQL"] },
-  { title: "Tools", skills: ["Git", "GitHub Actions", "Docker", "Linux", "Vercel", "Render", "WordPress"] },
+  { title: "Languages", icon: "computer", skills: ["JavaScript", "TypeScript", "Python", "C#", "SQL", "C", "C++"] },
+  { title: "Platforms", icon: "package", skills: ["Git", "Vercel", "Render", "Supabase", "MySQL", "WordPress"] },
 ];
 
 export const education = [

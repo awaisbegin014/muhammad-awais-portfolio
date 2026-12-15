@@ -8,6 +8,7 @@ import { DemoClip } from "@/components/DemoClip";
 import { PageTransition } from "@/components/PageTransition";
 import { PixelIcon } from "@/components/PixelIcon";
 import { RequestTrack } from "@/components/RequestTrack";
+import { socialImage } from "@/data/portfolio";
 import { findProject, projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.name,
     description: project.summary,
     alternates: { canonical: url },
-    openGraph: { title: project.name, description: project.summary, url },
+    openGraph: { title: project.name, description: project.summary, url, images: [socialImage] },
+    twitter: { title: project.name, description: project.summary, images: [socialImage.url] },
   };
 }
 

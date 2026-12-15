@@ -6,6 +6,7 @@ import { FeaturedProject } from "@/components/FeaturedProject";
 import { JobLog } from "@/components/JobLog";
 import { PageTransition } from "@/components/PageTransition";
 import { Pipeline } from "@/components/Pipeline";
+import { PixelIcon } from "@/components/PixelIcon";
 import { jobs, monthsIn, owner } from "@/data/portfolio";
 import { projects, smallerProjects } from "@/data/projects";
 
@@ -19,16 +20,18 @@ export default function HomePage() {
       <div className="grid items-center gap-x-12 gap-y-8 md:grid-cols-[1fr_auto]">
         <div>
           <h1 className="page-title">Hey, I&apos;m Awais.</h1>
-          <p className="lead mt-4 max-w-[42ch] [&_strong]:font-semibold [&_strong]:text-accent">
-            I&apos;m a <strong>software developer</strong> in my final year of Computer Science at{" "}
-            <span className="whitespace-nowrap">FAST-NUCES</span>. I spend my days building software and{" "}
-            <strong>AI</strong> projects, and my curious hours on <strong>research</strong>. This is my corner of the web,
-            where I keep what I&apos;ve made and what I&apos;m figuring out next.
+          <p className="lead mt-4 max-w-[46ch] [&_strong]:font-semibold [&_strong]:text-accent">
+            I build and ship <strong>full-stack products</strong>, from interfaces and APIs to data and deployment. I
+            also develop <strong>applied AI</strong> features and currently work on <strong>computer vision research</strong>
+            —three directions joined by careful evaluation and useful software.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/projects" className="button">
-              See my projects
+              Explore case studies
             </Link>
+            <a href="/resume.pdf" target="_blank" rel="noreferrer" className="button-quiet">
+              Résumé
+            </a>
             <Link href="/contact" className="link py-2">
               Get in touch
             </Link>
@@ -59,6 +62,34 @@ export default function HomePage() {
               <FeaturedProject key={project.slug} project={project} />
             ))}
         </div>
+      </section>
+
+      <section aria-labelledby="decisions-heading" className="mt-14">
+        <h2 id="decisions-heading" className="section-title">
+          Engineering decisions
+        </h2>
+        <p className="mt-2 max-w-[60ch] text-soft">
+          The tools change from project to project. The important part is choosing where consistency, safety and
+          explanation belong.
+        </p>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {projects.slice(0, 3).map((project) => (
+            <li key={project.slug} className="panel lift relative p-5">
+              <PixelIcon name={project.icon} className="size-7" />
+              <h3 className="mt-4 text-xl">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  transitionTypes={["nav-forward"]}
+                  className="after:absolute after:inset-0 after:rounded-lg hover:text-accent"
+                >
+                  {project.decision.title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-[0.9375rem] text-soft">{project.decision.summary}</p>
+              <p className="mt-4 font-mono text-xs text-accent">{project.name}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="work-heading" className="mt-14">

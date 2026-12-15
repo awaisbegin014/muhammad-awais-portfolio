@@ -4,7 +4,7 @@ import { GitGraph } from "@/components/GitGraph";
 import { GitHubActivity } from "@/components/GitHubActivity";
 import { PageHeading } from "@/components/PageHeading";
 import { PageTransition } from "@/components/PageTransition";
-import { jobs } from "@/data/portfolio";
+import { jobs, socialImage } from "@/data/portfolio";
 
 const description = "Where Muhammad Awais has worked and what was built there, drawn as a Git history.";
 
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   title: "Experience",
   description,
   alternates: { canonical: "/experience" },
-  openGraph: { title: "Experience", description, url: "/experience" },
+  openGraph: { title: "Experience", description, url: "/experience", images: [socialImage] },
+  twitter: { title: "Experience", description, images: [socialImage.url] },
 };
 
 export default function ExperiencePage() {

@@ -19,7 +19,7 @@ export type Project = {
   team: string;
   problem: string;
   built: string[];
-  decision: { title: string; text: string };
+  decision: { title: string; summary: string; text: string };
   tech: string[];
   screenshot: Screenshot;
   moreScreens?: Screenshot[];
@@ -48,6 +48,7 @@ export const projects: Project[] = [
     ],
     decision: {
       title: "Lock first, then decide",
+      summary: "Consistent row locking keeps two simultaneous actions from overwriting each other.",
       text: "An owner can accept a request at the same moment a student withdraws it. I lock the issue and the request before reading them, always in the same order. The second action then sees the first one's result instead of overwriting it.",
     },
     tech: ["Next.js", "Django REST Framework", "PostgreSQL", "Redis", "Docker"],
@@ -72,6 +73,7 @@ export const projects: Project[] = [
     ],
     decision: {
       title: "Rules set the score, and AI only explains it",
+      summary: "A repeatable rules engine owns the score; the language model only explains the result.",
       text: "Asking a language model for a score gives a different answer each time. I used fixed rules, so the same résumé always gets the same score. Gemini can describe the result in plain language, but it never changes the number.",
     },
     tech: ["ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server", "Bootstrap"],
@@ -96,6 +98,7 @@ export const projects: Project[] = [
     ],
     decision: {
       title: "Money never touches ordinary decimals",
+      summary: "Exact decimal arithmetic prevents small floating-point errors from accumulating across trades.",
       text: "JavaScript numbers can't store values like 0.1 exactly, and small errors add up over many trades. Every calculation uses exact decimals, and rounding happens once, when the answer is sent back.",
     },
     tech: ["React", "TypeScript", "Express", "Zod", "Vitest"],
@@ -119,6 +122,7 @@ export const projects: Project[] = [
     ],
     decision: {
       title: "The story comes before the questions",
+      summary: "Progressive evidence turns a data contest into an investigation instead of an exam.",
       text: "Teams open a case file before they see a single question. Each round adds a new set of evidence, from employee records to money transfers to emails, so the analysis always has a reason.",
     },
     tech: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
