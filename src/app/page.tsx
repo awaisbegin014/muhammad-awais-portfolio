@@ -21,14 +21,11 @@ export default function HomePage() {
         <div>
           <h1 className="page-title">Hey, I&apos;m Awais.</h1>
           <p className="lead mt-4 max-w-[46ch] [&_strong]:font-semibold [&_strong]:text-accent">
-            I build <strong>intelligent software systems</strong> end to end—from product interfaces and APIs to data,
-            deployment and model-driven features. I care about software that works beyond a demo: useful, explainable
-            and tested against evidence, with current work extending into computer vision.
+            I’m a <strong>software developer</strong> working across web development and AI. I build applications from
+            the first idea to the final product, bringing together thoughtful interfaces, reliable software, and
+            useful AI features. I care about making things that are easy to use, work well, and solve real problems.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/projects" className="button">
-              Explore case studies
-            </Link>
             <a href="/resume.pdf" target="_blank" rel="noreferrer" className="button-quiet">
               Résumé
             </a>
